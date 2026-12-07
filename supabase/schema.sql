@@ -61,6 +61,12 @@ create policy "Admins can delete products"
   on public.products for delete
   using (public.is_admin());
 
+-- Table access for the website (needed if "auto-grant API access" is off)
+grant usage on schema public to anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- 4) Starting products (your current list). Existing rows are not overwritten.
 insert into public.products (id,cat,name,badge,letter,color,tag,description,note,plans,sort,active) values
 ('netflix','movie','Netflix','4K Premium · Shared Profile','N','#E50914','POPULAR','UHD 4K + HDR, shared profile.','Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။ Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ','[{"duration":"1 Month","price":"9,000"}]'::jsonb,10,true),
