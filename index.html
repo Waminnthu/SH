@@ -1,813 +1,287 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SHOP HERE | Premium Digital Marketplace</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          "background": "#0A0A0A",
-          "surface-container-lowest": "#0e0e0e",
-          "outline": "#8c90a1",
-          "on-background": "#e5e2e1",
-          "on-surface": "#e5e2e1",
-          "on-surface-variant": "#c2c6d8",
-          "surface-container": "#201f1f",
-          "surface-container-high": "#2a2a2a",
-          "primary": "#b0c6ff",
-          "primary-container": "#568dff",
-          "surface-dim": "#131313",
-          "surface": "#131313"
-        },
-        fontFamily: {
-          "body-lg": ["Inter"],
-          "body-md": ["Inter"],
-          "h1": ["Space Grotesk"],
-          "h2": ["Space Grotesk"],
-          "h3": ["Space Grotesk"],
-          "label-caps": ["Space Grotesk"]
-        },
-        fontSize: {
-          "body-lg": ["18px", {lineHeight:"1.6", fontWeight:"400"}],
-          "body-md": ["16px", {lineHeight:"1.5", fontWeight:"400"}],
-          "h1": ["64px", {lineHeight:"1.1", letterSpacing:"-0.02em", fontWeight:"700"}],
-          "h2": ["40px", {lineHeight:"1.2", letterSpacing:"-0.01em", fontWeight:"600"}],
-          "h3": ["24px", {lineHeight:"1.3", fontWeight:"600"}],
-          "label-caps": ["12px", {lineHeight:"1.0", letterSpacing:"0.1em", fontWeight:"700"}]
-        },
-        spacing: {
-          "xs":"4px","sm":"8px","md":"16px","lg":"24px","xl":"48px","xxl":"80px"
-        }
-      }
-    }
-  }
-</script>
-<style>
-  .glass-card { background:rgba(255,255,255,0.03); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.1); }
-  .glow-blue { box-shadow:0 0 20px rgba(0,112,255,0.4); }
-  .glow-pip { box-shadow:0 0 8px #0070FF; }
-  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; display:inline-block; vertical-align:middle; }
-  .category-tab.active { background: #0070FF; color: white; }
-  .category-tab { cursor: pointer; transition: all 0.2s; }
-  .product-section { display: none; }
-  .product-section.active { display: block; }
-  .tier-card { transition: all 0.2s; }
-  .tier-card:hover { transform: translateY(-2px); border-color: rgba(0,112,255,0.4); }
-  .plan-badge { font-size: 10px; letter-spacing: 0.08em; font-weight: 700; }
-  .policy-box { border-top: 1px solid rgba(255,255,255,0.05); margin-top: 12px; padding-top: 12px; }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHOP HERE | Premium Streaming Accounts</title>
+<meta name="description" content="Netflix, Spotify, YouTube Premium, VPN and more. Pick a plan and order directly on Facebook Messenger.">
+<meta name="theme-color" content="#C94545">
+<link rel="icon" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-[#0A0A0A] text-on-background font-body-md overflow-x-hidden">
+<body>
 
-<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-white/5 backdrop-blur-[30px] border-b border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] font-['Space_Grotesk']">
-  <div class="text-2xl font-black tracking-tighter text-white uppercase">SHOP HERE</div>
-  <div class="hidden md:flex items-center gap-8">
-    <a class="text-[#0070FF] font-bold border-b-2 border-[#0070FF] pb-1" href="index.html">Marketplace</a>
-    <a class="text-gray-400 font-medium hover:text-white transition-colors" href="support.html">Support</a>
-    <a class="text-gray-400 font-medium hover:text-white transition-colors" href="support.html">Status</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm5.99 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .72 0l3.17-2.4c.42-.32.97.18.68.63Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.jpg" alt="SHOP HERE logo"><span>SHOP HERE</span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">Shop</a>
+      <a href="support.html">Help</a>
+      <a class="msg-btn js-messenger" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg><span class="label">Messenger</span></a>
+    </nav>
   </div>
-  <div class="flex items-center gap-6">
-    <a href="checkout.html"><span class="material-symbols-outlined text-white cursor-pointer hover:text-[#0070FF] transition-all">shopping_cart</span></a>
-  </div>
-</nav>
+</header>
 
-<main class="pt-32 pb-xxl px-8 max-w-7xl mx-auto">
-
-  <section class="flex flex-col items-center text-center mb-xl">
-    <h1 class="font-h1 text-h1 mb-md max-w-4xl tracking-tighter">
-      Premium Access, Fast Manual<span class="text-primary-container"> Delivery.</span>
-    </h1>
-    <p class="font-body-lg text-body-lg text-on-surface-variant mb-xl max-w-2xl">
-      Get immediate access to your favorite premium digital services. Secure, verified, and delivered within minutes to your inbox via manual verification.
-    </p>
-    <div class="relative w-full max-w-2xl">
-      <span class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-outline">search</span>
-      <input id="searchInput" class="w-full bg-[#050505] border border-white/10 rounded-full py-5 px-16 text-white focus:outline-none focus:border-[#0070FF] focus:ring-1 focus:ring-[#0070FF] transition-all" placeholder="Search Netflix, Spotify, VPN..." type="text" oninput="filterSearch(this.value)"/>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Premium streaming,<br>just one click away.</h1>
+      <p>Netflix, Spotify, YouTube Premium, VPN, iCloud and more. Pick your plan, tap <b>Buy on Messenger</b>, and chat with us to finish your order.</p>
+      <div class="hero-cta">
+        <a class="btn btn-white" href="#shop">Browse plans</a>
+        <a class="btn btn-ghost js-messenger" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Chat with us</a>
+      </div>
     </div>
-  </section>
+    <img class="hero-logo" src="logo.jpg" alt="SHOP HERE">
+  </div>
+</section>
 
-  <div class="flex flex-wrap justify-center gap-3 mb-xl" id="categoryTabs">
-    <button onclick="showCategory('all')" class="category-tab active px-5 py-2 rounded-full text-sm font-bold border border-white/10 text-white" data-cat="all">All Services</button>
-    <button onclick="showCategory('music')" class="category-tab px-5 py-2 rounded-full text-sm font-bold border border-white/10 text-gray-400 hover:text-white" data-cat="music">
-      <span class="material-symbols-outlined text-sm mr-1">music_note</span>Music
-    </button>
-    <button onclick="showCategory('movie')" class="category-tab px-5 py-2 rounded-full text-sm font-bold border border-white/10 text-gray-400 hover:text-white" data-cat="movie">
-      <span class="material-symbols-outlined text-sm mr-1">movie</span>Movies & TV
-    </button>
-    <button onclick="showCategory('vpn')" class="category-tab px-5 py-2 rounded-full text-sm font-bold border border-white/10 text-gray-400 hover:text-white" data-cat="vpn">
-      <span class="material-symbols-outlined text-sm mr-1">vpn_lock</span>VPN
-    </button>
-    <button onclick="showCategory('cloud')" class="category-tab px-5 py-2 rounded-full text-sm font-bold border border-white/10 text-gray-400 hover:text-white" data-cat="cloud">
-      <span class="material-symbols-outlined text-sm mr-1">cloud</span>Cloud & Storage
-    </button>
-    <button onclick="showCategory('creative')" class="category-tab px-5 py-2 rounded-full text-sm font-bold border border-white/10 text-gray-400 hover:text-white" data-cat="creative">
-      <span class="material-symbols-outlined text-sm mr-1">design_services</span>Creative Tools
-    </button>
+<main class="wrap" id="shop">
+  <div class="tools">
+    <label class="search">
+      <svg class="ico" style="color:var(--muted)"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Search Netflix, Spotify, VPN..." autocomplete="off">
+    </label>
+    <div class="tabs" id="tabs" role="tablist"></div>
   </div>
 
-  <div id="allProducts">
+  <div id="catalog"></div>
+  <div class="empty" id="empty"><p class="fun" style="font-size:22px">No services found 😕</p><p>Try another word, or message us — we may still have it.</p></div>
 
-    <div class="mb-xl" data-section="music">
-      <div class="flex items-center gap-3 mb-lg">
-        <span class="material-symbols-outlined text-emerald-400 text-3xl">music_note</span>
-        <h2 class="font-['Space_Grotesk'] text-2xl font-bold text-white">Music Streaming</h2>
-        <div class="flex-1 h-[1px] bg-white/5 ml-4"></div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="spotify budget family music">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-emerald-400">audio_file</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Spotify</div>
-                <div class="text-emerald-400 plan-badge">BUDGET FAMILY</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">budget-friendly pricing.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">29,000 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">6 Months</span>
-                <span class="text-white font-bold text-sm">55,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="spotify.html"><button class="mt-4 w-full bg-emerald-600/20 border border-emerald-500/30 hover:bg-emerald-600 text-emerald-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Select Spotify Plan</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="spotify lifetime music">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-emerald-400">all_inclusive</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Spotify</div>
-                <div class="text-yellow-400 plan-badge">LIFETIME ✦</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">One Year Warranty Spotify Premium.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-yellow-500/10 border border-yellow-500/20 rounded-lg px-3 py-2">
-                <span class="text-yellow-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">98,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="spotify.html"><button class="mt-4 w-full bg-yellow-500/20 border border-yellow-500/40 hover:bg-yellow-500 text-yellow-400 hover:text-black font-bold py-2.5 rounded-xl text-sm transition-all">Select Spotify Plan</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="apple music family music">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-pink-400">headphones</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Apple Music</div>
-                <div class="text-pink-400 plan-badge">FAMILY PLAN</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Turkey Region Official Plan.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">29,500 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="apple-music.html"><button class="mt-4 w-full bg-pink-600/20 border border-pink-500/30 hover:bg-pink-600 text-pink-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Enter Apple ID Email</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="apple music individual music">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-pink-400">person</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Apple Music</div>
-                <div class="text-pink-400 plan-badge">INDIVIDUAL</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Turkey Region Official Plan.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">40,000 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">6 Months</span>
-                <span class="text-white font-bold text-sm">72,000 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">120,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="apple-music.html"><button class="mt-4 w-full bg-pink-600/20 border border-pink-500/30 hover:bg-pink-600 text-pink-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Enter Apple ID Email</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="tidal music">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-sky-400">waves</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Tidal</div>
-                <div class="text-sky-400 plan-badge">HI-FI QUALITY</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Master quality audio for audiophiles.</p>
-          
-            <div class="space-y-3">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">19,000 MMK</span>
-                            </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-purple-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">ဒီဘက်ကပေးတဲ့အကောင့်ဖြင့်ရရှိမှာဖြစ်ပြီး Password ချိန်းပြီးအသုံးပြုနိုင်ပါသည်</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-sky-600/20 border border-sky-500/30 hover:bg-sky-600 text-sky-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="mb-xl" data-section="movie">
-      <div class="flex items-center gap-3 mb-lg">
-        <span class="material-symbols-outlined text-red-400 text-3xl">movie</span>
-        <h2 class="font-['Space_Grotesk'] text-2xl font-bold text-white">Movies & TV Streaming</h2>
-        <div class="flex-1 h-[1px] bg-white/5 ml-4"></div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card relative overflow-hidden" data-name="netflix movie tv">
-          <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-red-600/20 blur-3xl rounded-full"></div>
-          <div class="relative z-10">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-red-600/20 flex items-center justify-center">
-                  <span class="material-symbols-outlined text-red-500">brand_family</span>
-                </div>
-                <div>
-                  <div class="text-white font-bold text-sm">Netflix</div>
-                  <div class="text-red-400 plan-badge">4K PREMIUM Shared Profile</div>
-                </div>
-              </div>
-              <span class="bg-red-600/20 text-red-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-red-500/30">POPULAR</span>
-            </div>
-            <p class="text-outline text-xs mb-4">UHD 4K + HDR,Shared Profile.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">1 Month</span>
-                <span class="text-white font-bold text-sm">9,000 MMK</span>
-              </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-red-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="relative z-10 mt-4 w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="disney plus share movie tv">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-blue-600/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-blue-400">stars</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Disney+</div>
-                <div class="text-blue-400 plan-badge">SHARED ACCESS</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Marvel, Star Wars, Pixar & Disney originals.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">25,000 MMK</span>
-              </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-blue-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-blue-700/20 border border-blue-600/30 hover:bg-blue-700 text-blue-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="hbo max movie tv">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-purple-600/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-purple-400">live_tv</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">HBO Max</div>
-                <div class="text-purple-400 plan-badge">PREMIUM TV</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">HBO originals, blockbusters & Max exclusives.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">24,500 MMK</span>
-              </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-purple-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-purple-700/20 border border-purple-600/30 hover:bg-purple-700 text-purple-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="hulu movie tv">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-green-400">play_circle</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Hulu</div>
-                <div class="text-green-400 plan-badge">ON DEMAND</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">TV shows, movies & Hulu originals.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">24,500 MMK</span>
-              </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-green-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-green-700/20 border border-green-600/30 hover:bg-green-700 text-green-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="amazon prime movie tv">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-sky-400">local_shipping</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Prime Video</div>
-                <div class="text-sky-400 plan-badge">AMAZON PRIME</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Amazon originals + shipping benefits.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">29,000 MMK</span>
-              </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-sky-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-sky-700/20 border border-sky-600/30 hover:bg-sky-700 text-sky-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="youtube premium movie tv">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-red-500">smart_display</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">YouTube Premium</div>
-                <div class="text-red-400 plan-badge">AD-FREE</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">No ads, background play & YouTube Music.</p>
-            <div class="policy-box">
-  <div class="flex gap-2">
-    <span class="material-symbols-outlined text-[14px] text-red-400/70">shield_lock</span>
-    <p class="text-[10px] leading-relaxed text-gray-400 italic">
-      Gmail ထဲကို Invite Main ပို့ပေးမှာဖြစ်ပြီး Mail Accept ပြီးသုံးရုံပါဗျ။အခက်အခဲရှိပါက Gmail Pass ပေးလို့အဆင်ပြေရင်တခါတည်းလုပ်ပေးပါတယ်ဗျ။
-    </p>
-  </div>
-</div>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">49,000 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">175,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="youtube-premium.html"><button class="mt-4 w-full bg-red-600/20 border border-red-500/30 hover:bg-red-600 text-red-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Select Plan</button></a>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="mb-xl" data-section="vpn">
-      <div class="flex items-center gap-3 mb-lg">
-        <span class="material-symbols-outlined text-[#0070FF] text-3xl">vpn_lock</span>
-        <h2 class="font-['Space_Grotesk'] text-2xl font-bold text-white">VPN Services</h2>
-        <div class="flex-1 h-[1px] bg-white/5 ml-4"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="express vpn expressvpn">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-orange-400">lock</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">ExpressVPN</div>
-                <div class="text-orange-400 plan-badge">HIGH SPEED</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Lightning-fast speeds, 160+ server locations.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">1 Month</span>
-                <span class="text-white font-bold text-sm">5,000 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">3 Months</span>
-                <span class="text-white font-bold text-sm">12,000 MMK</span>
-            </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-blue-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">One Device ပဲ၀င်ရောက်အသုံးပြုပေးရပါမည်။</p>
-              </div>
-            </div>
-          </div>
-          <a href="express-vpn.html"><button class="mt-4 w-full bg-orange-600/20 border border-orange-500/30 hover:bg-orange-600 text-orange-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Select Plan</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="ipvanish vpn ipvanish">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-blue-400">verified_user</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">IPVanish VPN</div>
-                <div class="text-blue-400 plan-badge">STABLE CONNECTION</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">Secure and private browsing with dedicated servers.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">6 Months</span>
-                <span class="text-white font-bold text-sm">19,900 MMK</span>
-              </div>
-            </div>
-            <div class="policy-box">
-              <div class="flex gap-2">
-                <span class="material-symbols-outlined text-[14px] text-blue-400/70">shield_lock</span>
-                <p class="text-[10px] leading-relaxed text-gray-400 italic">One Device ပဲ၀င်ရောက်အသုံးပြုပေးရပါမည်။</p>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-blue-600/20 border border-blue-500/30 hover:bg-blue-600 text-blue-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="mb-xl" data-section="cloud">
-      <div class="flex items-center gap-3 mb-lg">
-        <span class="material-symbols-outlined text-cyan-400 text-3xl">cloud</span>
-        <h2 class="font-['Space_Grotesk'] text-2xl font-bold text-white">Cloud & Storage</h2>
-        <div class="flex-1 h-[1px] bg-white/5 ml-4"></div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="icloud 50gb cloud storage apple">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-cyan-400">cloud_upload</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">iCloud</div>
-                <div class="text-cyan-400 plan-badge">50 GB PLAN</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">US Region ICloud Storage.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">5 Months</span>
-                <span class="text-white font-bold text-sm">36,500 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">86,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="icloud-storage.html"><button class="mt-4 w-full bg-cyan-700/20 border border-cyan-600/30 hover:bg-cyan-700 text-cyan-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Select Plan</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="icloud 200gb cloud storage apple">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-cyan-300">cloud_done</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">iCloud</div>
-                <div class="text-cyan-300 plan-badge">200 GB PLAN</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">US Region iCloud Storage.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">5 Months</span>
-                <span class="text-white font-bold text-sm">95,000 MMK</span>
-              </div>
-              <div class="flex justify-between items-center bg-cyan-500/10 border border-cyan-500/20 rounded-lg px-3 py-2">
-                <span class="text-cyan-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">225,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="icloud-storage.html"><button class="mt-4 w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2.5 rounded-xl text-sm transition-all">Select Plan</button></a>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="mb-xl" data-section="creative">
-      <div class="flex items-center gap-3 mb-lg">
-        <span class="material-symbols-outlined text-violet-400 text-3xl">design_services</span>
-        <h2 class="font-['Space_Grotesk'] text-2xl font-bold text-white">Creative Tools</h2>
-        <div class="flex-1 h-[1px] bg-white/5 ml-4"></div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card" data-name="canva pro creative design">
-          <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-xl bg-cyan-400/20 flex items-center justify-center">
-                <span class="material-symbols-outlined text-cyan-400">design_services</span>
-              </div>
-              <div>
-                <div class="text-white font-bold text-sm">Canva Pro</div>
-                <div class="text-cyan-400 plan-badge">FULL ACCESS</div>
-              </div>
-            </div>
-            <p class="text-outline text-xs mb-4">ကိုယ်ပိုင်မေးလ်ဖြင့်ရရှိမှာဖြစ်ပြီး Private Account ဖြစ်ပါတယ်.</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-white/5 rounded-lg px-3 py-2">
-                <span class="text-gray-400 text-xs">12 Months</span>
-                <span class="text-white font-bold text-sm">27,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="mt-4 w-full bg-cyan-600/20 border border-cyan-500/30 hover:bg-cyan-700 text-cyan-400 hover:text-white font-bold py-2.5 rounded-xl text-sm transition-all">Buy Now</button></a>
-        </div>
-
-        <div class="glass-card tier-card rounded-2xl p-6 flex flex-col justify-between service-card relative overflow-hidden" data-name="capcut pro creative video">
-          <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#0070FF]/20 blur-3xl rounded-full"></div>
-          <div class="relative z-10">
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#0070FF]/20 flex items-center justify-center">
-                  <span class="material-symbols-outlined text-[#0070FF]">video_settings</span>
-                </div>
-                <div>
-                  <div class="text-white font-bold text-sm">CapCut Pro</div>
-                  <div class="text-[#0070FF] plan-badge">PRO EDITION</div>
-                </div>
-              </div>
-              <span class="bg-[#0070FF]/20 text-[#0070FF] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#0070FF]/30">DEAL</span>
-            </div>
-            <p class="text-outline text-xs mb-4">ဒီဘက်ကပေးတဲ့မေးလ်ဖြင့်ရရှိမှာဖြစ်ပြီး Private Account ဖြစ်ပါတယ်..</p>
-            <div class="space-y-2">
-              <div class="flex justify-between items-center bg-[#0070FF]/10 border border-[#0070FF]/20 rounded-lg px-3 py-2">
-                <span class="text-[#0070FF] text-xs">1 Month</span>
-                <span class="text-white font-bold text-sm">26,000 MMK</span>
-              </div>
-            </div>
-          </div>
-          <a href="checkout.html"><button class="relative z-10 mt-4 w-full bg-[#0070FF] hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl text-sm transition-all" style="box-shadow:0 0 16px rgba(0,112,255,0.4)">Buy Now</button></a>
-        </div>
-
-      </div>
-    </div>
-
-  </div><div id="noResults" class="hidden text-center py-xl text-outline">
-    <span class="material-symbols-outlined text-5xl mb-4 block">search_off</span>
-    <p class="text-lg">No services found. Try a different search.</p>
+  <h2 class="section-title">How to buy</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Pick a plan</h3><p>Choose the service and how many months you want.</p></div>
+    <div class="step"><div class="num">2</div><h3>Tap “Buy on Messenger”</h3><p>Messenger opens with your order ready. Just press send.</p></div>
+    <div class="step"><div class="num">3</div><h3>Pay &amp; get access</h3><p>We reply with payment info (KBZ Pay, WavePay, AYA Pay, bank) and send your account after confirmation.</p></div>
   </div>
 
-  <section class="py-xl border-y border-white/5 mb-xxl">
-    <div class="text-center mb-xl">
-      <h2 class="font-h2 text-h2 mb-md text-white">How It Works</h2>
-      <p class="text-outline">Get your digital goods in 3 simple steps with manual verification.</p>
+  <div class="cta-band">
+    <div>
+      <h2>Can’t find what you need?</h2>
+      <p>Message us on Facebook Messenger — we’re online every day, 8:00 AM – 12:00 AM.</p>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-xl relative">
-      <div class="hidden md:block absolute top-12 left-1/3 w-1/3 h-[1px] bg-gradient-to-r from-[#0070FF]/50 to-transparent"></div>
-      <div class="hidden md:block absolute top-12 left-2/3 w-1/3 h-[1px] bg-gradient-to-r from-transparent to-[#0070FF]/50"></div>
-      <div class="flex flex-col items-center text-center">
-        <div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-md border-2 border-[#0070FF]/30">
-          <span class="material-symbols-outlined text-3xl text-[#0070FF]">shopping_basket</span>
-        </div>
-        <h4 class="font-h3 text-white mb-sm">1. Pick your Service</h4>
-        <p class="text-outline text-sm px-xl">Browse our extensive library of premium subscriptions and digital assets.</p>
-      </div>
-      <div class="flex flex-col items-center text-center">
-        <div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-md border-2 border-[#0070FF]/30">
-          <span class="material-symbols-outlined text-3xl text-[#0070FF]">payments</span>
-        </div>
-        <h4 class="font-h3 text-white mb-sm">2. Transfer &amp; Upload</h4>
-        <p class="text-outline text-sm px-xl">Transfer Payment &amp; Upload Slip via our secure encrypted gateway.</p>
-      </div>
-      <div class="flex flex-col items-center text-center">
-        <div class="w-20 h-20 rounded-full glass-card flex items-center justify-center mb-md border-2 border-[#0070FF]/30">
-          <span class="material-symbols-outlined text-3xl text-[#0070FF]">forward_to_inbox</span>
-        </div>
-        <h4 class="font-h3 text-white mb-sm">3. Fast Manual Access</h4>
-        <p class="text-outline text-sm px-xl">Verified Access sent to your Email within minutes after manual confirmation.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="w-full glass-card rounded-[32px] p-xl flex flex-col md:flex-row items-center justify-between gap-xl relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-[#0070FF]/10 to-transparent opacity-50"></div>
-    <div class="relative z-10 max-w-xl">
-      <h2 class="font-h2 text-h2 mb-md text-white">Ready to upgrade your digital life?</h2>
-      <p class="text-on-surface-variant font-body-lg">Join 10,000+ users who trust SHOP HERE for their daily digital tools.</p>
-    </div>
-    <div class="relative z-10 flex flex-col gap-md shrink-0 w-full md:w-auto">
-      <a href="index.html"><button class="bg-[#0070FF] text-white px-xl py-4 rounded-xl font-bold text-lg glow-blue hover:scale-105 transition-all">Browse Marketplace</button></a>
-      <div class="flex items-center justify-center gap-md text-outline">
-        <span class="text-sm font-label-caps">Trusted by 10k+</span>
-      </div>
-    </div>
+    <a class="btn btn-white js-messenger" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Message SHOP HERE</a>
   </div>
-
 </main>
 
-<footer class="bg-[#0A0A0A] w-full flex flex-col md:flex-row justify-between items-center px-12 py-12 border-t border-white/5 gap-6">
-  <div class="flex flex-col items-center md:items-start gap-2">
-    <div class="text-lg font-bold text-white uppercase tracking-widest font-['Space_Grotesk']">SHOP HERE</div>
-    <div class="text-gray-500 font-['Space_Grotesk'] text-sm uppercase tracking-widest">© 2024 SHOP HERE DIGITAL SERVICES</div>
-  </div>
-  <div class="flex flex-wrap justify-center gap-8 font-['Space_Grotesk'] text-sm uppercase tracking-widest">
-    <a class="text-gray-500 hover:text-[#0070FF] transition-colors" href="#">Terms of Service</a>
-    <a class="text-gray-500 hover:text-[#0070FF] transition-colors" href="#">Privacy Policy</a>
-    <a class="text-gray-500 hover:text-[#0070FF] transition-colors" href="support.html">Support Center</a>
-    <a class="text-gray-500 hover:text-[#0070FF] transition-colors" href="#">Refund Policy</a>
-  </div>
-  <div class="flex gap-4">
-    <span class="material-symbols-outlined text-gray-500 hover:text-white cursor-pointer transition-all">public</span>
-    <span class="material-symbols-outlined text-gray-500 hover:text-white cursor-pointer transition-all">mail</span>
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.jpg" alt=""><span>SHOP HERE</span></a>
+    <div class="links">
+      <a href="#shop">Shop</a>
+      <a href="support.html">Help Center</a>
+      <a class="js-messenger" href="#" target="_blank" rel="noopener">Messenger</a>
+    </div>
+    <small>© <span id="year"></span> SHOP HERE Digital Services</small>
   </div>
 </footer>
 
+<a class="fab js-messenger" href="#" target="_blank" rel="noopener" aria-label="Chat on Messenger"><svg class="ico"><use href="#i-chat"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-  function showCategory(cat) {
-    document.querySelectorAll('.category-tab').forEach(tab => {
-      tab.classList.remove('active', 'bg-[#0070FF]', 'text-white');
-      tab.classList.add('text-gray-400', 'border-white/10');
-    });
-    const activeTab = document.querySelector(`[data-cat="${cat}"]`);
-    if (activeTab) {
-      activeTab.classList.add('active');
-      activeTab.classList.remove('text-gray-400');
-    }
+/* =========================================================
+   EDIT HERE — your Messenger link and products.
+   To change a price, edit the plans list. To add a product,
+   copy one { ... } block and change it.
+   ========================================================= */
+const MESSENGER_PAGE = "102239298946265";   // m.me/<this>
 
-    const sections = document.querySelectorAll('[data-section]');
-    sections.forEach(sec => {
-      if (cat === 'all' || sec.dataset.section === cat) {
-        sec.style.display = 'block';
-      } else {
-        sec.style.display = 'none';
-      }
+const CATEGORIES = [
+  { id: "all",      label: "All" },
+  { id: "movie",    label: "🎬 Movies & TV" },
+  { id: "music",    label: "🎵 Music" },
+  { id: "vpn",      label: "🔒 VPN" },
+  { id: "cloud",    label: "☁️ Cloud" },
+  { id: "creative", label: "🎨 Creative" }
+];
+
+const SHARED_NOTE = "Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။ Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ";
+const VPN_NOTE = "One Device ပဲ၀င်ရောက်အသုံးပြုပေးရပါမည်။";
+
+const PRODUCTS = [
+  { id: "netflix", cat: "movie", name: "Netflix", badge: "4K Premium · Shared Profile", letter: "N", color: "#E50914", tag: "POPULAR",
+    desc: "UHD 4K + HDR, shared profile.", note: SHARED_NOTE,
+    plans: [["1 Month", "9,000"]] },
+  { id: "youtube-premium", cat: "movie", name: "YouTube Premium", badge: "Ad-free", letter: "▶", color: "#FF0000",
+    desc: "No ads, background play & YouTube Music.",
+    note: "Gmail ထဲကို Invite Mail ပို့ပေးမှာဖြစ်ပြီး Mail Accept ပြီးသုံးရုံပါဗျ။ အခက်အခဲရှိပါက Gmail Pass ပေးလို့အဆင်ပြေရင်တခါတည်းလုပ်ပေးပါတယ်ဗျ။",
+    plans: [["3 Months", "49,000"], ["12 Months", "175,000"]] },
+  { id: "disney", cat: "movie", name: "Disney+", badge: "Shared Access", letter: "D", color: "#113CCF",
+    desc: "Marvel, Star Wars, Pixar & Disney originals.", note: SHARED_NOTE,
+    plans: [["3 Months", "25,000"]] },
+  { id: "hbo-max", cat: "movie", name: "HBO Max", badge: "Premium TV", letter: "H", color: "#5A2BD8",
+    desc: "HBO originals, blockbusters & Max exclusives.", note: SHARED_NOTE,
+    plans: [["3 Months", "24,500"]] },
+  { id: "hulu", cat: "movie", name: "Hulu", badge: "On Demand", letter: "h", color: "#1CB86A",
+    desc: "TV shows, movies & Hulu originals.", note: SHARED_NOTE,
+    plans: [["3 Months", "24,500"]] },
+  { id: "amazon-prime", cat: "movie", name: "Prime Video", badge: "Amazon Prime", letter: "P", color: "#00A8E1",
+    desc: "Amazon originals and Prime benefits.", note: SHARED_NOTE,
+    plans: [["12 Months", "29,000"]] },
+
+  { id: "spotify", cat: "music", name: "Spotify", badge: "Budget Family", letter: "S", color: "#1DB954",
+    desc: "Budget-friendly Spotify Premium.",
+    plans: [["3 Months", "29,000"], ["6 Months", "55,000"]] },
+  { id: "spotify-lifetime", cat: "music", name: "Spotify", badge: "1 Year Warranty ✦", letter: "S", color: "#13843B", tag: "BEST",
+    desc: "Spotify Premium with one year warranty.",
+    plans: [["12 Months", "98,000"]] },
+  { id: "apple-music", cat: "music", name: "Apple Music", badge: "Family Plan", letter: "♪", color: "#FA2D55",
+    desc: "Turkey region official plan. Invite sent to your Apple ID email.",
+    plans: [["3 Months", "29,500"]] },
+  { id: "apple-music-individual", cat: "music", name: "Apple Music", badge: "Individual", letter: "♪", color: "#D81B47",
+    desc: "Turkey region official plan.",
+    plans: [["3 Months", "40,000"], ["6 Months", "72,000"], ["12 Months", "120,000"]] },
+  { id: "tidal", cat: "music", name: "Tidal", badge: "Hi-Fi Quality", letter: "T", color: "#111111",
+    desc: "Master quality audio for audiophiles.",
+    note: "ဒီဘက်ကပေးတဲ့အကောင့်ဖြင့်ရရှိမှာဖြစ်ပြီး Password ချိန်းပြီးအသုံးပြုနိုင်ပါသည်",
+    plans: [["3 Months", "19,000"]] },
+
+  { id: "express-vpn", cat: "vpn", name: "ExpressVPN", badge: "High Speed", letter: "E", color: "#DA3940",
+    desc: "Lightning-fast speeds, 160+ server locations.", note: VPN_NOTE,
+    plans: [["1 Month", "5,000"], ["3 Months", "12,000"]] },
+  { id: "ipvanish", cat: "vpn", name: "IPVanish VPN", badge: "Stable Connection", letter: "I", color: "#3A7D44",
+    desc: "Secure and private browsing with dedicated servers.", note: VPN_NOTE,
+    plans: [["6 Months", "19,900"]] },
+
+  { id: "icloud-storage", cat: "cloud", name: "iCloud", badge: "50 GB Plan", letter: "☁", color: "#3693F3",
+    desc: "US region iCloud storage.",
+    plans: [["5 Months", "36,500"], ["12 Months", "86,000"]] },
+  { id: "icloud-200", cat: "cloud", name: "iCloud", badge: "200 GB Plan", letter: "☁", color: "#1F6FD1",
+    desc: "US region iCloud storage.",
+    plans: [["5 Months", "95,000"], ["12 Months", "225,000"]] },
+
+  { id: "canva", cat: "creative", name: "Canva Pro", badge: "Full Access", letter: "C", color: "#7D2AE8",
+    desc: "ကိုယ်ပိုင်မေးလ်ဖြင့်ရရှိမှာဖြစ်ပြီး Private Account ဖြစ်ပါတယ်။",
+    plans: [["12 Months", "27,000"]] },
+  { id: "capcut", cat: "creative", name: "CapCut Pro", badge: "Pro Edition", letter: "✂", color: "#000000", tag: "DEAL",
+    desc: "ဒီဘက်ကပေးတဲ့မေးလ်ဖြင့်ရရှိမှာဖြစ်ပြီး Private Account ဖြစ်ပါတယ်။",
+    plans: [["1 Month", "26,000"]] }
+];
+/* ================= end of editable part ================= */
+
+const MESSENGER_URL = "https://m.me/" + MESSENGER_PAGE;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function orderText(p, plan) {
+  return `Hi SHOP HERE! 👋\nI want to buy:\n• ${p.name} (${p.badge})\n• ${plan[0]} — ${plan[1]} MMK\nPlease send me payment details.`;
+}
+function messengerLink(text) {
+  return text ? `${MESSENGER_URL}?text=${encodeURIComponent(text)}` : MESSENGER_URL;
+}
+
+function cardHTML(p) {
+  const plans = p.plans.map((pl, i) => `
+    <label class="plan">
+      <input type="radio" name="plan-${p.id}" value="${i}" ${i === 0 ? "checked" : ""}>
+      <span class="dur"><span class="dot"></span>${esc(pl[0])}</span>
+      <span class="price">${esc(pl[1])} MMK</span>
+    </label>`).join("");
+  return `
+  <article class="card" id="${p.id}" data-id="${p.id}" data-search="${esc((p.name + " " + p.badge + " " + p.cat).toLowerCase())}">
+    <div class="card-head">
+      <div class="logo-chip" style="background:${p.color}">${esc(p.letter)}</div>
+      <div><div class="card-name">${esc(p.name)}</div><div class="card-badge">${esc(p.badge)}</div></div>
+      ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+    </div>
+    <p class="card-desc mm">${esc(p.desc)}</p>
+    <div class="plans">${plans}</div>
+    ${p.note ? `<p class="note mm">${esc(p.note)}</p>` : ""}
+    <a class="btn btn-messenger buy" href="${MESSENGER_URL}" target="_blank" rel="noopener">
+      <svg class="ico"><use href="#i-chat"/></svg>Buy on Messenger
+    </a>
+  </article>`;
+}
+
+function render() {
+  const catalog = document.getElementById("catalog");
+  catalog.innerHTML = CATEGORIES.filter(c => c.id !== "all").map(c => {
+    const items = PRODUCTS.filter(p => p.cat === c.id);
+    if (!items.length) return "";
+    return `<section data-cat="${c.id}"><h2 class="section-title">${esc(c.label)}</h2><div class="grid">${items.map(cardHTML).join("")}</div></section>`;
+  }).join("");
+
+  document.getElementById("tabs").innerHTML = CATEGORIES.map((c, i) =>
+    `<button class="tab${i === 0 ? " active" : ""}" data-tab="${c.id}" role="tab">${esc(c.label)}</button>`).join("");
+
+  // Keep each Buy link pointing at the selected plan
+  catalog.querySelectorAll(".card").forEach(card => {
+    const p = PRODUCTS.find(x => x.id === card.dataset.id);
+    const buy = card.querySelector(".buy");
+    const update = () => {
+      const idx = +card.querySelector("input:checked").value;
+      buy.href = messengerLink(orderText(p, p.plans[idx]));
+      buy.dataset.text = orderText(p, p.plans[idx]);
+    };
+    card.addEventListener("change", update);
+    update();
+    buy.addEventListener("click", () => {
+      copy(buy.dataset.text);
+      toast("Opening Messenger… Your order is copied — paste it if the message box is empty.");
     });
+  });
+}
+
+let currentCat = "all";
+function applyFilters() {
+  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  let any = false;
+  document.querySelectorAll("#catalog section").forEach(sec => {
+    const catOk = currentCat === "all" || sec.dataset.cat === currentCat;
+    let shown = 0;
+    sec.querySelectorAll(".card").forEach(card => {
+      const ok = catOk && (!q || card.dataset.search.includes(q));
+      card.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    sec.style.display = shown ? "" : "none";
+    if (shown) any = true;
+  });
+  document.getElementById("empty").style.display = any ? "none" : "block";
+}
+
+function copy(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(() => {}); return; }
+    const t = document.createElement("textarea");
+    t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+  } catch (e) {}
+}
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  render();
+  document.querySelectorAll(".js-messenger").forEach(a => a.href = MESSENGER_URL);
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("searchInput").addEventListener("input", applyFilters);
+  document.getElementById("tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    currentCat = b.dataset.tab;
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === b));
+    applyFilters();
+  });
+  // Old product pages redirect here with #product-id — highlight that card
+  const hash = location.hash.slice(1);
+  const target = hash && document.getElementById(hash);
+  if (target && target.classList.contains("card")) {
+    setTimeout(() => { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.classList.add("flash"); }, 200);
   }
-
-  function filterSearch(query) {
-    const q = query.toLowerCase().trim();
-    const cards = document.querySelectorAll('.service-card');
-    const sections = document.querySelectorAll('[data-section]');
-    let anyVisible = false;
-
-    if (!q) {
-      cards.forEach(c => c.style.display = '');
-      sections.forEach(s => s.style.display = 'block');
-      document.getElementById('noResults').classList.add('hidden');
-      return;
-    }
-
-    const visibleSections = new Set();
-    cards.forEach(card => {
-      const name = card.dataset.name || '';
-      if (name.includes(q)) {
-        card.style.display = '';
-        anyVisible = true;
-        const section = card.closest('[data-section]');
-        if (section) visibleSections.add(section);
-      } else {
-        card.style.display = 'none';
-      }
-    });
-
-    sections.forEach(s => {
-      s.style.display = visibleSections.has(s) ? 'block' : 'none';
-    });
-
-    document.getElementById('noResults').classList.toggle('hidden', anyVisible);
-  }
-
-  function addServiceToCartFromIndex(card) {
-    const titleEl = card.querySelector('.text-white.font-bold.text-sm');
-    const allTextEls = Array.from(card.querySelectorAll('.text-white.font-bold.text-sm'));
-    const priceEl = allTextEls.find(el => el.textContent.includes('MMK'));
-    
-    const name = titleEl?.textContent.trim() || card.dataset.name || 'Service';
-    const price = priceEl ? priceEl.textContent.trim() : '0 MMK';
-    const iconEl = card.querySelector('.material-symbols-outlined');
-    const icon = iconEl?.textContent.trim() || 'shopping_cart';
-    const iconColor = Array.from(iconEl?.classList || []).find(c => c.startsWith('text-')) || 'text-white';
-
-    const cart = JSON.parse(localStorage.getItem('cart')) || [];
-    const existing = cart.find(item => item.name === name && item.price === price);
-    if (existing) {
-      existing.quantity = (existing.quantity || 1) + 1;
-    } else {
-      cart.push({ name, price, icon, iconColor, quantity: 1 });
-    }
-    localStorage.setItem('cart', JSON.stringify(cart));
-    window.location.href = 'checkout.html';
-  }
-
-  function attachIndexCheckoutHandlers() {
-    document.querySelectorAll('.service-card a[href="checkout.html"]').forEach(anchor => {
-      anchor.addEventListener('click', event => {
-        event.preventDefault();
-        const card = anchor.closest('.service-card');
-        if (!card) {
-          window.location.href = 'checkout.html';
-          return;
-        }
-        addServiceToCartFromIndex(card);
-      });
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', attachIndexCheckoutHandlers);
+});
 </script>
-
-
-<a href="https://m.me/102239298946265" target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#0070FF] text-white rounded-full shadow-[0_0_20px_rgba(0,112,255,0.4)] hover:scale-110 active:scale-95 transition-all group" title="Contact Support">
-  <span class="material-symbols-outlined text-3xl">chat</span>
-  <span class="absolute right-full mr-3 px-3 py-1 bg-surface-container-high text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-white/10">
-    Contact Support
-  </span>
-</a>
-
 </body>
 </html>

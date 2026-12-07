@@ -1,287 +1,93 @@
 <!DOCTYPE html>
-<html lang="my">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHOP HERE - Support Center</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
-        
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 60px;
-            background-color: #000;
-            border-bottom: 1px solid #1a1a1a;
-        }
-        .logo {
-            font-weight: 800;
-            font-size: 20px;
-            letter-spacing: -0.5px;
-        }
-        .nav-links {
-            display: flex;
-            gap: 25px;
-        }
-        .nav-links a {
-            color: #888;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 500;
-        }
-        .nav-links a.active {
-            color: #3b82f6;
-        }
-        .search-bar {
-            background: #111;
-            border: 1px solid #222;
-            padding: 8px 15px;
-            border-radius: 6px;
-            color: #555;
-            font-size: 13px;
-            width: 200px;
-            display: flex;
-            justify-content: space-between;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
-        .breadcrumb {
-            color: #3b82f6;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .breadcrumb::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            background-color: #3b82f6;
-            border-radius: 50%;
-            display: inline-block;
-        }
-        h1 {
-            font-size: 42px;
-            font-weight: 700;
-            margin: 0 0 15px 0;
-            letter-spacing: -1px;
-        }
-        .subtitle {
-            color: #888;
-            font-size: 15px;
-            max-width: 500px;
-            margin-bottom: 50px;
-        }
-        .layout-grid {
-            display: grid;
-            grid-template-columns: 1.8fr 1fr;
-            gap: 24px;
-        }
-        .card {
-            background-color: #0e0e0e;
-            border: 1px solid #1a1a1a;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-            font-size: 16px;
-            font-weight: 600;
-        }
-        .section-header i { color: #888; }
-        .faq-item {
-            border-bottom: 1px solid #1a1a1a;
-            padding: 18px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-        }
-        .faq-item:last-child {
-            border-bottom: none;
-        }
-        .faq-question {
-            font-size: 14px;
-            color: #efefef;
-            font-weight: 500;
-        }
-        .faq-answer {
-            font-size: 13px;
-            color: #888;
-            padding: 10px 0;
-            display: none; /* Can be toggled with JS or shown by default for this static version */
-        }
-        .blue-card {
-            background-color: #3b82f6;
-            border-radius: 16px;
-            padding: 32px;
-            position: sticky;
-            top: 20px;
-        }
-        .blue-card h2 {
-            margin-top: 0;
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .blue-card p {
-            font-size: 14px;
-            line-height: 1.5;
-            margin-bottom: 30px;
-            color: rgba(255,255,255,0.9);
-        }
-        .btn-white {
-            background-color: #fff;
-            color: #000;
-            text-align: center;
-            padding: 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 12px;
-            transition: opacity 0.2s;
-        }
-        .btn-outline {
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #fff;
-            text-align: center;
-            padding: 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            display: block;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        .bottom-cards {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-        .info-label {
-            font-size: 12px;
-            color: #555;
-            margin-bottom: 8px;
-            display: block;
-        }
-        .badge {
-            background: #1a1a1a;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            color: #555;
-            margin-left: auto;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Help Center | SHOP HERE</title>
+<meta name="theme-color" content="#C94545">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="navbar">
-    <div class="logo">SHOP HERE</div>
-    <div class="nav-links">
-        <a href="index.html">Marketplace</a>
-        <a href="#" class="active">Support</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.19 5.44 3.14 7.17.16.15.26.35.27.57l.05 1.78a.8.8 0 0 0 1.12.71l1.98-.87a.8.8 0 0 1 .53-.04c.91.25 1.87.38 2.91.38 5.64 0 10-4.13 10-9.7S17.64 2 12 2Zm5.99 7.46-2.93 4.66a1.5 1.5 0 0 1-2.17.4l-2.34-1.75a.6.6 0 0 0-.72 0l-3.16 2.4c-.42.32-.97-.18-.69-.63l2.94-4.66a1.5 1.5 0 0 1 2.17-.4l2.33 1.75a.6.6 0 0 0 .72 0l3.17-2.4c.42-.32.97.18.68.63Z"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.jpg" alt="SHOP HERE logo"><span>SHOP HERE</span></a>
+    <nav class="nav">
+      <a href="index.html">Shop</a>
+      <a href="support.html" class="active">Help</a>
+      <a class="msg-btn" href="https://m.me/102239298946265" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg><span class="label">Messenger</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>How can we help?</h1>
+    <p class="mm">SHOP HERE ဝန်ဆောင်မှုများနှင့် ပတ်သက်၍ အဆင်မပြေမှုများရှိပါက ကျွန်ုပ်တို့၏ Support Team ထံသို့ Messenger မှ အချိန်မရွေး ဆက်သွယ်နိုင်ပါသည်။</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2 class="section-title">🛒 Ordering</h2>
+  <div class="faq mm">
+    <details open>
+      <summary>ဘယ်လို ဝယ်ယူရမလဲ? (How to order)</summary>
+      <p>Shop စာမျက်နှာတွင် လိုချင်သော Plan ကိုရွေးပြီး “Buy on Messenger” ကိုနှိပ်ပါ။ Messenger ပွင့်လာပြီး အော်ဒါစာသား အသင့်ပါလာပါမည်။ Send နှိပ်ရုံပါပဲ။ စာသားမပါလာပါက Paste လုပ်ပေးပါ (အလိုအလျောက် Copy ကူးပေးထားပါသည်)။</p>
+    </details>
+    <details>
+      <summary>Account ဖွင့်ရန် လိုပါသလား?</summary>
+      <p>အကောင့်ဖွင့်ရန် မလိုပါ။ Messenger မှ တိုက်ရိုက် မှာယူနိုင်ပါသည်။</p>
+    </details>
+  </div>
+
+  <h2 class="section-title">🚚 Delivery &amp; Access</h2>
+  <div class="faq mm">
+    <details>
+      <summary>အကောင့်ကို ဘယ်အချိန်မှာ ပို့ပေးမှာလဲ?</summary>
+      <p>ငွေပေးချေမှု အတည်ပြုပြီးနောက် ၆ နာရီအတွင်း အမြန်ဆုံး Messenger မှ ပို့ဆောင်ပေးပါသည်။</p>
+    </details>
+    <details>
+      <summary>၆ နာရီကျော်သည်အထိ မရောက်လာလျှင်?</summary>
+      <p>SHOP HERE ၏ Messenger သို့ Order အကြောင်း ပြန်လည်ဆက်သွယ်ပေးပါ။</p>
+    </details>
+    <details>
+      <summary>Support ပေးနိုင်သည့် အချိန် (Business Hours)</summary>
+      <p>နေ့စဉ် မနက် ၈:၀၀ နာရီ မှ ည ၁၂:၀၀ နာရီအထိ အမြန်ဆုံး တုံ့ပြန်ဖြေကြားပေးနေပါသည်။</p>
+    </details>
+  </div>
+
+  <h2 class="section-title">💳 Payments</h2>
+  <div class="faq">
+    <details open>
+      <summary>Supported payment methods</summary>
+      <div class="pay-list"><span>KBZ Pay</span><span>WavePay</span><span>AYA Pay</span><span>KBZ Bank</span><span>AYA Bank</span><span>CB Bank</span></div>
+    </details>
+  </div>
+
+  <div class="cta-band">
+    <div>
+      <h2>Still need help?</h2>
+      <p class="mm">SHOP HERE ၏ Agent များသည် ကူညီပေးရန် အဆင်သင့်ရှိနေပါသည်။</p>
     </div>
-    <div style="display:flex; gap:20px; align-items:center;">
-        <div class="search-bar">
-            Search support... <span>🔍</span>
-        </div>
-        <span style="font-size: 18px;">🛒</span>
-    </div>
-</div>
+    <a class="btn btn-white" href="https://m.me/102239298946265" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Chat with Support</a>
+  </div>
+</main>
 
-    <div class="container">
-        <div class="breadcrumb">SUPPORT CENTER</div>
-        <h1>How can we help?</h1>
-        <p class="subtitle">SHOP HERE ဝန်ဆောင်မှုများနှင့် ပတ်သက်၍ အဆင်မပြေမှုများရှိပါက ကျွန်ုပ်တို့၏ Support Team ထံသို့ အချိန်မရွေး ဆက်သွယ်နိုင်ပါသည်။</p>
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.jpg" alt=""><span>SHOP HERE</span></a>
+    <div class="links"><a href="index.html">Shop</a><a href="support.html">Help Center</a><a href="https://m.me/102239298946265" target="_blank" rel="noopener">Messenger</a></div>
+    <small>© SHOP HERE Digital Services</small>
+  </div>
+</footer>
 
-        <div class="layout-grid">
-            <div class="main-content">
-                <!-- Delivery Section -->
-                <div class="card">
-                    <div class="section-header">
-                        <span>🚚</span> Delivery & Access
-                        <span class="badge">3 Articles</span>
-                    </div>
-                    <div class="faq-item">
-                        <span class="faq-question">အကောင့်ကို ဘယ်အချိန်မှာ ပို့ပေးမှာလဲ? (Delivery Time)</span>
-                        <span style="color:#444; font-size:10px;">▼</span>
-                    </div>
-                    <div style="font-size: 13px; color: #888; padding: 15px 0; border-bottom: 1px solid #1a1a1a;">
-                        ငွေပေးချေမှု အတည်ပြုပြီးနောက် လူကြီးမင်းတို့ ဝယ်ယူစဉ်က ထည့်သွင်းခဲ့သော <b>Email</b> ထံသို့ <b>၆ နာရီအတွင်း</b> အမြန်ဆုံး ပို့ဆောင်ပေးပါသည်။
-                    </div>
-                    
-                    <div class="faq-item">
-                        <span class="faq-question">ဝယ်ယူပြီး ၆ နာရီကျော်သည်အထိ Email မရောက်လာလျှင် ဘာလုပ်ရမလဲ?</span>
-                        <span style="color:#444; font-size:10px;">▼</span>
-                    </div>
-                    <div style="font-size: 13px; color: #888; padding: 15px 0; border-bottom: 1px solid #1a1a1a;">
-                        အော်ဒါအတည်ပြု Email ကို စစ်ဆေးပါ။ အကယ်၍ အတည်ပြု Email ကိုလည်း မရရှိခဲ့ပါက SHOP HERE ၏ Support Team ထံသို့ ဆက်သွယ်ပါ။
-                    
-                    <div class="faq-item">
-                        <span class="faq-question">Support ပေးနိုင်သည့် အချိန် (Business Hours)</span>
-                        <span style="color:#444; font-size:10px;">▼</span>
-                    </div>
-                    <div style="font-size: 13px; color: #888; padding: 15px 0;">
-                        ကျွန်ုပ်တို့၏ Support Team သည် <b>နေ့စဉ် မနက် ၈:၀၀ နာရီ မှ ည ၁၂:၀၀ နာရီအထိ</b> အမြန်ဆုံး တုံ့ပြန်ဖြေကြားပေးနေပါသည်။
-                    </div>
-                </div>
-
-                <div class="bottom-cards">
-                    <!-- Payments Section -->
-                    <div class="card">
-                        <div class="section-header">
-                            <span>💳</span> Payments
-                        </div>
-                        <span class="info-label">Supported payment methods</span>
-                        <p style="font-size: 13px; color: #888; margin: 0;">We accept KBZ Pay, WavePay, AYA Pay, and Bank Transfers (KBZ/AYA/CB/).</p>
-                    </div>
-                    <!-- Account Section -->
-                    <div class="card">
-                        <div class="section-header">
-                            <span>👤</span> Account
-                        </div>
-                        <span class="info-label">Do I need an account to order?</span>
-                        <p style="font-size: 13px; color: #888; margin: 0;">အကောင့်ဖွင့်ရန် မလိုပါ။ Checkout တွင် လူကြီးမင်း၏ Email ကို မှန်ကန်စွာ ဖြည့်သွင်းပေးရုံဖြင့် အကောင့်ကို Email သို့ တိုက်ရိုက် ပို့ဆောင်ပေးပါမည်။</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sidebar -->
-            <div class="sidebar">
-                <div class="blue-card">
-                    <h2>Still need help?</h2>
-                    <p>SHOP HERE ၏ Agent များသည် လူကြီးမင်းတို့၏ နည်းပညာပိုင်းနှင့် ငွေပေးချေမှုဆိုင်ရာ သိရှိလိုသည်များကို ကူညီပေးရန် အဆင်သင့်ရှိနေပါသည်။</p>
-                    
-                    <a href="https://m.me/102239298946265" class="btn-white">
-                        <span style="font-size: 18px;">💬</span> Chat with Support
-                    </a>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
+<a class="fab" href="https://m.me/102239298946265" target="_blank" rel="noopener" aria-label="Chat on Messenger"><svg class="ico"><use href="#i-chat"/></svg></a>
 </body>
 </html>
