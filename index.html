@@ -88,13 +88,14 @@
 <a class="fab js-messenger" href="#" target="_blank" rel="noopener" aria-label="Chat on Messenger"><svg class="ico"><use href="#i-chat"/></svg></a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="config.js"></script>
+<script src="products-default.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-/* =========================================================
-   EDIT HERE — your Messenger link and products.
-   To change a price, edit the plans list. To add a product,
-   copy one { ... } block and change it.
-   ========================================================= */
-const MESSENGER_PAGE = "102239298946265";   // m.me/<this>
+/* Products are managed in admin.html (saved in Supabase).
+   If Supabase is not set up yet, the list in products-default.js is shown. */
+const CFG = window.SHOP_CONFIG || {};
+const MESSENGER_PAGE = CFG.MESSENGER_PAGE || "102239298946265";
 
 const CATEGORIES = [
   { id: "all",      label: "All" },
@@ -105,95 +106,49 @@ const CATEGORIES = [
   { id: "creative", label: "🎨 Creative" }
 ];
 
-const SHARED_NOTE = "Shared Profile အကောင့်ဖြစ်ပြီး ဒီဘက်ကပေးတဲ့ Profile ဖြင့်၀င်ရောက်ကြည့်ရှု့ပေးရပါမယ်ဗျ။ Profile Name and Pin ချိန်းခွင့်မရှိပါဘူးဗျ";
-const VPN_NOTE = "One Device ပဲ၀င်ရောက်အသုံးပြုပေးရပါမည်။";
+let PRODUCTS = [];
 
-const PRODUCTS = [
-  { id: "netflix", cat: "movie", name: "Netflix", badge: "4K Premium · Shared Profile", letter: "N", color: "#E50914", tag: "POPULAR",
-    desc: "UHD 4K + HDR, shared profile.", note: SHARED_NOTE,
-    plans: [["1 Month", "9,000"]] },
-  { id: "youtube-premium", cat: "movie", name: "YouTube Premium", badge: "Ad-free", letter: "▶", color: "#FF0000",
-    desc: "No ads, background play & YouTube Music.",
-    note: "Gmail ထဲကို Invite Mail ပို့ပေးမှာဖြစ်ပြီး Mail Accept ပြီးသုံးရုံပါဗျ။ အခက်အခဲရှိပါက Gmail Pass ပေးလို့အဆင်ပြေရင်တခါတည်းလုပ်ပေးပါတယ်ဗျ။",
-    plans: [["3 Months", "49,000"], ["12 Months", "175,000"]] },
-  { id: "disney", cat: "movie", name: "Disney+", badge: "Shared Access", letter: "D", color: "#113CCF",
-    desc: "Marvel, Star Wars, Pixar & Disney originals.", note: SHARED_NOTE,
-    plans: [["3 Months", "25,000"]] },
-  { id: "hbo-max", cat: "movie", name: "HBO Max", badge: "Premium TV", letter: "H", color: "#5A2BD8",
-    desc: "HBO originals, blockbusters & Max exclusives.", note: SHARED_NOTE,
-    plans: [["3 Months", "24,500"]] },
-  { id: "hulu", cat: "movie", name: "Hulu", badge: "On Demand", letter: "h", color: "#1CB86A",
-    desc: "TV shows, movies & Hulu originals.", note: SHARED_NOTE,
-    plans: [["3 Months", "24,500"]] },
-  { id: "amazon-prime", cat: "movie", name: "Prime Video", badge: "Amazon Prime", letter: "P", color: "#00A8E1",
-    desc: "Amazon originals and Prime benefits.", note: SHARED_NOTE,
-    plans: [["12 Months", "29,000"]] },
-
-  { id: "spotify", cat: "music", name: "Spotify", badge: "Budget Family", letter: "S", color: "#1DB954",
-    desc: "Budget-friendly Spotify Premium.",
-    plans: [["3 Months", "29,000"], ["6 Months", "55,000"]] },
-  { id: "spotify-lifetime", cat: "music", name: "Spotify", badge: "1 Year Warranty ✦", letter: "S", color: "#13843B", tag: "BEST",
-    desc: "Spotify Premium with one year warranty.",
-    plans: [["12 Months", "98,000"]] },
-  { id: "apple-music", cat: "music", name: "Apple Music", badge: "Family Plan", letter: "♪", color: "#FA2D55",
-    desc: "Turkey region official plan. Invite sent to your Apple ID email.",
-    plans: [["3 Months", "29,500"]] },
-  { id: "apple-music-individual", cat: "music", name: "Apple Music", badge: "Individual", letter: "♪", color: "#D81B47",
-    desc: "Turkey region official plan.",
-    plans: [["3 Months", "40,000"], ["6 Months", "72,000"], ["12 Months", "120,000"]] },
-  { id: "tidal", cat: "music", name: "Tidal", badge: "Hi-Fi Quality", letter: "T", color: "#111111",
-    desc: "Master quality audio for audiophiles.",
-    note: "ဒီဘက်ကပေးတဲ့အကောင့်ဖြင့်ရရှိမှာဖြစ်ပြီး Password ချိန်းပြီးအသုံးပြုနိုင်ပါသည်",
-    plans: [["3 Months", "19,000"]] },
-
-  { id: "express-vpn", cat: "vpn", name: "ExpressVPN", badge: "High Speed", letter: "E", color: "#DA3940",
-    desc: "Lightning-fast speeds, 160+ server locations.", note: VPN_NOTE,
-    plans: [["1 Month", "5,000"], ["3 Months", "12,000"]] },
-  { id: "ipvanish", cat: "vpn", name: "IPVanish VPN", badge: "Stable Connection", letter: "I", color: "#3A7D44",
-    desc: "Secure and private browsing with dedicated servers.", note: VPN_NOTE,
-    plans: [["6 Months", "19,900"]] },
-
-  { id: "icloud-storage", cat: "cloud", name: "iCloud", badge: "50 GB Plan", letter: "☁", color: "#3693F3",
-    desc: "US region iCloud storage.",
-    plans: [["5 Months", "36,500"], ["12 Months", "86,000"]] },
-  { id: "icloud-200", cat: "cloud", name: "iCloud", badge: "200 GB Plan", letter: "☁", color: "#1F6FD1",
-    desc: "US region iCloud storage.",
-    plans: [["5 Months", "95,000"], ["12 Months", "225,000"]] },
-
-  { id: "canva", cat: "creative", name: "Canva Pro", badge: "Full Access", letter: "C", color: "#7D2AE8",
-    desc: "ကိုယ်ပိုင်မေးလ်ဖြင့်ရရှိမှာဖြစ်ပြီး Private Account ဖြစ်ပါတယ်။",
-    plans: [["12 Months", "27,000"]] },
-  { id: "capcut", cat: "creative", name: "CapCut Pro", badge: "Pro Edition", letter: "✂", color: "#000000", tag: "DEAL",
-    desc: "ဒီဘက်ကပေးတဲ့မေးလ်ဖြင့်ရရှိမှာဖြစ်ပြီး Private Account ဖြစ်ပါတယ်။",
-    plans: [["1 Month", "26,000"]] }
-];
-/* ================= end of editable part ================= */
+async function loadProducts() {
+  if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase) {
+    try {
+      const db = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+      const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 6000));
+      const { data, error } = await Promise.race([
+        db.from("products").select("*").eq("active", true).order("sort").order("name"),
+        timeout
+      ]);
+      if (error) throw error;
+      if (data && data.length) return data;
+    } catch (e) { console.warn("Using built-in products:", e.message || e); }
+  }
+  return (window.DEFAULT_PRODUCTS || []).filter(p => p.active !== false);
+}
 
 const MESSENGER_URL = "https://m.me/" + MESSENGER_PAGE;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function orderText(p, plan) {
-  return `Hi SHOP HERE! 👋\nI want to buy:\n• ${p.name} (${p.badge})\n• ${plan[0]} — ${plan[1]} MMK\nPlease send me payment details.`;
+  return `Hi SHOP HERE! 👋\nI want to buy:\n• ${p.name} (${p.badge})\n• ${plan.duration} — ${plan.price} MMK\nPlease send me payment details.`;
 }
 function messengerLink(text) {
   return text ? `${MESSENGER_URL}?text=${encodeURIComponent(text)}` : MESSENGER_URL;
 }
 
 function cardHTML(p) {
-  const plans = p.plans.map((pl, i) => `
+  const plans = (p.plans || []).map((pl, i) => `
     <label class="plan">
       <input type="radio" name="plan-${p.id}" value="${i}" ${i === 0 ? "checked" : ""}>
-      <span class="dur"><span class="dot"></span>${esc(pl[0])}</span>
-      <span class="price">${esc(pl[1])} MMK</span>
+      <span class="dur"><span class="dot"></span>${esc(pl.duration)}</span>
+      <span class="price">${esc(pl.price)} MMK</span>
     </label>`).join("");
   return `
-  <article class="card" id="${p.id}" data-id="${p.id}" data-search="${esc((p.name + " " + p.badge + " " + p.cat).toLowerCase())}">
+  <article class="card" id="${esc(p.id)}" data-id="${esc(p.id)}" data-search="${esc((p.name + " " + p.badge + " " + p.cat).toLowerCase())}">
     <div class="card-head">
-      <div class="logo-chip" style="background:${p.color}">${esc(p.letter)}</div>
+      <div class="logo-chip" style="background:${esc(p.color || "#C94545")}">${esc(p.letter)}</div>
       <div><div class="card-name">${esc(p.name)}</div><div class="card-badge">${esc(p.badge)}</div></div>
       ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
     </div>
-    <p class="card-desc mm">${esc(p.desc)}</p>
+    <p class="card-desc mm">${esc(p.description || "")}</p>
     <div class="plans">${plans}</div>
     ${p.note ? `<p class="note mm">${esc(p.note)}</p>` : ""}
     <a class="btn btn-messenger buy" href="${MESSENGER_URL}" target="_blank" rel="noopener">
@@ -215,8 +170,9 @@ function render() {
 
   // Keep each Buy link pointing at the selected plan
   catalog.querySelectorAll(".card").forEach(card => {
-    const p = PRODUCTS.find(x => x.id === card.dataset.id);
+    const p = PRODUCTS.find(x => String(x.id) === card.dataset.id);
     const buy = card.querySelector(".buy");
+    if (!p.plans || !p.plans.length) { buy.href = messengerLink(`Hi SHOP HERE! I want to ask about ${p.name} (${p.badge}).`); return; }
     const update = () => {
       const idx = +card.querySelector("input:checked").value;
       buy.href = messengerLink(orderText(p, p.plans[idx]));
@@ -264,7 +220,9 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("catalog").innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px 0">Loading plans…</p>';
+  PRODUCTS = await loadProducts();
   render();
   document.querySelectorAll(".js-messenger").forEach(a => a.href = MESSENGER_URL);
   document.getElementById("year").textContent = new Date().getFullYear();

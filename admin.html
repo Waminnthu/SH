@@ -1,352 +1,366 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Admin Dashboard | SHOP HERE</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | SHOP HERE</title>
+<meta name="theme-color" content="#C94545">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <style>
-  .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
-  .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; display: inline-block; vertical-align: middle; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .spin { animation: spin 1s linear infinite; }
-  .table-row { border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1rem; display: grid; grid-template-columns: 2fr 2fr 1.5fr 2fr 1fr; gap: 1rem; align-items: center; }
-  .table-row:hover { background: rgba(0,112,255,0.05); }
-  .badge { display: inline-block; padding: 0.35rem 0.75rem; border-radius: 0.5rem; font-size: 12px; font-weight: 600; }
-  .badge-pending { background: rgba(255,193,7,0.2); color: #ffc107; }
-  .badge-verified { background: rgba(76,175,80,0.2); color: #4caf50; }
-  .badge-rejected { background: rgba(244,67,54,0.2); color: #f44336; }
+  .admin-main { padding: 24px 0 120px; }
+  .panel { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+  .login { max-width: 420px; margin: 40px auto; }
+  .login h1 { font-family: 'Fredoka', sans-serif; font-size: 28px; margin-bottom: 4px; }
+  .field { display: grid; gap: 6px; margin-bottom: 14px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field small { color: var(--muted); font-size: 12px; }
+  .input, select.input, textarea.input {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff;
+  }
+  textarea.input { min-height: 84px; resize: vertical; font-family: 'Noto Sans Myanmar', 'Inter', sans-serif; line-height: 1.6; }
+  .input:focus { outline: 0; border-color: var(--red); }
+  .row2 { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .msg { padding: 10px 12px; border-radius: 12px; font-size: 14px; margin-bottom: 12px; display: none; }
+  .msg.err { display: block; background: #FDECEC; color: #9B1C1C; }
+  .msg.ok { display: block; background: #E8F7EE; color: #17663A; }
+  .msg.info { display: block; background: #FFF6E5; color: #7A4B00; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .toolbar h1 { font-family: 'Fredoka', sans-serif; font-size: 28px; }
+  .toolbar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-sm { padding: 9px 16px; min-height: 40px; font-size: 14px; }
+  .btn-outline { border: 2px solid var(--line); background: #fff; color: var(--ink); }
+  .btn-outline:hover { border-color: var(--red); color: var(--red); }
+  .btn-danger { background: #fff; color: #B42318; border: 2px solid #F3C4C0; }
+  .btn-danger:hover { background: #FDECEC; }
+
+  .plist { display: grid; gap: 10px; }
+  .pitem {
+    display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--line);
+    border-radius: 16px; padding: 12px 14px; cursor: pointer; text-align: left; width: 100%;
+  }
+  .pitem:hover { border-color: var(--red); }
+  .pitem.off { opacity: .55; }
+  .pitem .meta { flex: 1; min-width: 0; }
+  .pitem .meta b { display: block; }
+  .pitem .meta span { color: var(--muted); font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pitem .price { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .pitem .meta span.pill, .pill { display: inline-block; vertical-align: 2px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #EEE; color: #555; margin-left: 6px; }
+
+  /* Editor drawer */
+  .overlay { position: fixed; inset: 0; background: rgba(43,29,29,.45); z-index: 70; display: none; }
+  .overlay.open { display: block; }
+  .drawer {
+    position: fixed; z-index: 80; background: var(--bg); overflow-y: auto;
+    inset: 0; transform: translateY(100%); transition: transform .25s ease;
+  }
+  .drawer.open { transform: none; }
+  @media (min-width: 820px) {
+    .drawer { inset: 0 0 0 auto; width: 560px; transform: translateX(100%); box-shadow: -10px 0 40px rgba(0,0,0,.15); }
+  }
+  .drawer-head { position: sticky; top: 0; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; z-index: 2; }
+  .drawer-head h2 { font-family: 'Fredoka', sans-serif; font-size: 22px; }
+  .drawer-body { padding: 18px; }
+  .drawer-foot { position: sticky; bottom: 0; background: #fff; border-top: 2px solid var(--line); padding: 12px 18px; display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+  .close-x { color: #fff; font-size: 28px; line-height: 1; padding: 4px 8px; }
+
+  .plan-rows { display: grid; gap: 8px; margin-bottom: 10px; }
+  .plan-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+  .plan-row .x { width: 40px; height: 44px; border-radius: 10px; border: 2px solid var(--line); color: #B42318; font-size: 20px; background: #fff; }
+  .color-row { display: flex; gap: 8px; align-items: center; }
+  .color-row input[type=color] { width: 52px; height: 44px; border: 2px solid var(--line); border-radius: 10px; padding: 2px; background: #fff; }
+  .check { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .check input { width: 20px; height: 20px; accent-color: var(--red); }
+  .preview-card { margin-top: 6px; }
+  .preview-card .card:hover { transform: none; }
+  .hidden { display: none !important; }
 </style>
 </head>
-<body class="bg-[#0A0A0A] text-white font-['Inter'] min-h-screen overflow-x-hidden">
+<body>
 
-<!-- Nav -->
-<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-white/5 backdrop-blur-[30px] border-b border-white/10 font-['Space_Grotesk']">
-  <a href="index.html" class="text-2xl font-black tracking-tighter text-white uppercase">SHOP HERE</a>
-  <div class="text-sm text-gray-400">Admin Dashboard</div>
-  <a href="index.html" class="text-gray-400 hover:text-white transition-colors">← Back</a>
-</nav>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.jpg" alt="SHOP HERE logo"><span>SHOP HERE</span></a>
+    <nav class="nav">
+      <a href="index.html" target="_blank" rel="noopener">View shop</a>
+      <a href="#" id="logoutBtn" class="msg-btn hidden">Log out</a>
+    </nav>
+  </div>
+</header>
 
-<main class="pt-32 pb-20 px-8 max-w-7xl mx-auto">
+<main class="wrap admin-main">
 
-  <!-- Header -->
-  <div class="mb-8">
-    <h1 class="font-['Space_Grotesk'] text-3xl font-bold mb-2">Customer Orders</h1>
-    <p class="text-gray-400">Real-time view of all payments and customer information</p>
+  <!-- Setup needed -->
+  <div id="setupView" class="panel login hidden">
+    <h1>Connect Supabase</h1>
+    <p style="color:var(--muted);margin-bottom:12px">The dashboard needs your Supabase project. Open <b>config.js</b> and fill in <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> (Supabase → Project Settings → API), then run <b>supabase/schema.sql</b> in the Supabase SQL Editor.</p>
   </div>
 
-  <!-- Stats -->
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-    <div class="glass rounded-2xl p-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-gray-400 text-sm mb-1">Total Orders</p>
-          <p class="text-3xl font-bold text-white" id="totalOrders">0</p>
-        </div>
-        <span class="material-symbols-outlined text-4xl text-[#0070FF] opacity-50">receipt</span>
+  <!-- Login -->
+  <form id="loginView" class="panel login hidden" autocomplete="on">
+    <h1>Admin login</h1>
+    <p style="color:var(--muted);margin-bottom:16px">Sign in to edit plans, prices and services.</p>
+    <div id="loginMsg" class="msg"></div>
+    <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-red" style="width:100%" type="submit" id="loginBtn">Log in</button>
+  </form>
+
+  <!-- Dashboard -->
+  <section id="dashView" class="hidden">
+    <div class="toolbar">
+      <h1>Products</h1>
+      <div class="actions">
+        <button class="btn btn-outline btn-sm hidden" id="seedBtn">Import starting products</button>
+        <button class="btn btn-red btn-sm" id="addBtn">+ Add service</button>
       </div>
     </div>
-    <div class="glass rounded-2xl p-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-gray-400 text-sm mb-1">Pending</p>
-          <p class="text-3xl font-bold text-yellow-400" id="pendingOrders">0</p>
-        </div>
-        <span class="material-symbols-outlined text-4xl text-yellow-500 opacity-50">schedule</span>
-      </div>
-    </div>
-    <div class="glass rounded-2xl p-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-gray-400 text-sm mb-1">Verified</p>
-          <p class="text-3xl font-bold text-green-400" id="verifiedOrders">0</p>
-        </div>
-        <span class="material-symbols-outlined text-4xl text-green-500 opacity-50">check_circle</span>
-      </div>
-    </div>
-    <div class="glass rounded-2xl p-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <p class="text-gray-400 text-sm mb-1">Revenue</p>
-          <p class="text-3xl font-bold text-[#0070FF]" id="totalRevenue">0K</p>
-        </div>
-        <span class="material-symbols-outlined text-4xl text-[#0070FF] opacity-50">trending_up</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Search & Filter -->
-  <div class="flex gap-4 mb-8">
-    <div class="flex-1">
-      <input type="text" id="searchInput" placeholder="Search by name or email..."
-        class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#0070FF] transition-colors"
-        oninput="filterOrders()"/>
-    </div>
-    <select id="statusFilter" class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#0070FF] transition-colors"
-      onchange="filterOrders()">
-      <option value="">All Status</option>
-      <option value="pending">Pending</option>
-      <option value="verified">Verified</option>
-      <option value="rejected">Rejected</option>
-    </select>
-  </div>
-
-  <!-- Loading -->
-  <div id="loading" class="text-center py-12">
-    <span class="material-symbols-outlined text-4xl spin" style="margin: 0 auto 1rem;">progress_activity</span>
-    <p class="text-gray-400">Loading orders...</p>
-  </div>
-
-  <!-- Orders Table -->
-  <div id="ordersContainer" style="display:none;" class="glass rounded-2xl overflow-hidden">
-    <div class="table-row bg-white/5 font-bold text-sm uppercase tracking-widest">
-      <div>Customer</div>
-      <div>Contact</div>
-      <div>Order</div>
-      <div>Credentials</div>
-      <div>Status</div>
-    </div>
-    <div id="ordersList"></div>
-  </div>
-
-  <!-- Empty State -->
-  <div id="emptyState" style="display:none;" class="text-center py-12">
-    <span class="material-symbols-outlined text-5xl text-gray-600 mb-4 block">inbox</span>
-    <p class="text-gray-400 text-lg">No orders found</p>
-  </div>
-
+    <div id="dashMsg" class="msg"></div>
+    <label class="search" style="margin:12px 0 4px;max-width:none">
+      <input id="filter" type="search" placeholder="Search products…" autocomplete="off">
+    </label>
+    <div class="tabs" id="catTabs"></div>
+    <div id="list"></div>
+  </section>
 </main>
 
-<!-- Order Detail Modal -->
-<div id="orderModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-  <div class="glass rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-    <div class="sticky top-0 bg-white/5 border-b border-white/10 px-6 py-4 flex justify-between items-center">
-      <h2 class="text-xl font-bold">Order Details</h2>
-      <button onclick="closeModal()" class="text-gray-400 hover:text-white">
-        <span class="material-symbols-outlined">close</span>
-      </button>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog">
+  <div class="drawer-head"><h2 id="drawerTitle">Edit service</h2><button class="close-x" id="closeBtn" aria-label="Close">×</button></div>
+  <form class="drawer-body" id="editForm">
+    <div id="editMsg" class="msg"></div>
+    <div class="row2">
+      <div class="field"><label for="f-name">Service name</label><input class="input" id="f-name" required placeholder="Netflix"></div>
+      <div class="field"><label for="f-badge">Plan type</label><input class="input" id="f-badge" placeholder="4K Premium · Shared Profile"></div>
     </div>
-    <div id="modalContent" class="p-6 space-y-6"></div>
+    <div class="row2">
+      <div class="field"><label for="f-cat">Category</label><select class="input" id="f-cat"></select></div>
+      <div class="field"><label for="f-tag">Label (optional)</label><input class="input" id="f-tag" placeholder="POPULAR, DEAL, BEST…"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="f-letter">Icon letter</label><input class="input" id="f-letter" maxlength="3" placeholder="N"></div>
+      <div class="field"><label>Icon colour</label><div class="color-row"><input type="color" id="f-color" value="#C94545"><input class="input" id="f-colorText" maxlength="7"></div></div>
+    </div>
+    <div class="field"><label for="f-desc">Short description</label><textarea class="input" id="f-desc" rows="2"></textarea></div>
+    <div class="field"><label for="f-note">Note / policy (shown in the box under prices)</label><textarea class="input" id="f-note" rows="3"></textarea></div>
+
+    <div class="field">
+      <label>Plans &amp; prices</label>
+      <small>Duration and price in MMK (e.g. “3 Months” and “29,000”).</small>
+      <div class="plan-rows" id="planRows"></div>
+      <button type="button" class="btn btn-outline btn-sm" id="addPlanBtn">+ Add plan</button>
+    </div>
+
+    <div class="row2">
+      <div class="field"><label for="f-sort">Order</label><input class="input" id="f-sort" type="number" step="1"><small>Smaller number shows first.</small></div>
+      <div class="field" style="align-content:center"><label class="check"><input type="checkbox" id="f-active" checked> Show on website</label></div>
+    </div>
+
+    <div class="field"><label>Preview</label><div class="preview-card" id="preview"></div></div>
+  </form>
+  <div class="drawer-foot">
+    <button class="btn btn-danger btn-sm" id="deleteBtn" type="button">Delete</button>
+    <div style="display:flex;gap:8px;margin-left:auto">
+      <button class="btn btn-outline btn-sm" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn btn-red btn-sm" type="submit" form="editForm" id="saveBtn">Save</button>
+    </div>
   </div>
-</div>
+</aside>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="products-default.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-  // Supabase Config
-  const SUPABASE_URL = 'https://gwkwkmhrovcrrejynoru.supabase.co';
-  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3a3drbWhyb3ZjcnJlanlub3J1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc3ODI3MjEsImV4cCI6MjA5MzM1ODcyMX0.-3twbURFbeO8e01YEmA4G_YkYl0HcNr69oPZCOEFDu8';
+const CFG = window.SHOP_CONFIG || {};
+const CATS = [
+  { id: "movie", label: "🎬 Movies & TV" }, { id: "music", label: "🎵 Music" },
+  { id: "vpn", label: "🔒 VPN" }, { id: "cloud", label: "☁️ Cloud" }, { id: "creative", label: "🎨 Creative" }
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const show = (el, on) => el.classList.toggle("hidden", !on);
+function msg(el, text, type) { el.textContent = text || ""; el.className = "msg" + (text ? " " + type : ""); }
+let toastT; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600); }
 
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let db = null, products = [], editing = null, catFilter = "all";
 
-  let allOrders = [];
+/* ---------- Auth ---------- */
+async function init() {
+  if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY || !window.supabase) { show($("setupView"), true); return; }
+  db = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  const { data: { session } } = await db.auth.getSession();
+  session ? enterDashboard() : show($("loginView"), true);
+  db.auth.onAuthStateChange((_e, s) => { if (!s) location.reload(); });
+}
 
-  // Load orders
-  async function loadOrders() {
-    try {
-      const { data: orders, error } = await supabaseClient.from('orders').select('*').order('timestamp', { ascending: false });
-      if (error) throw error;
-      
-      allOrders = orders;
-      let total = 0, pending = 0, verified = 0;
+$("loginView").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("loginBtn").disabled = true; msg($("loginMsg"), "");
+  const { error } = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+  $("loginBtn").disabled = false;
+  if (error) { msg($("loginMsg"), "Login failed: " + error.message, "err"); return; }
+  $("password").value = "";
+  show($("loginView"), false); enterDashboard();
+});
+$("logoutBtn").addEventListener("click", async e => { e.preventDefault(); await db.auth.signOut(); location.reload(); });
 
-      allOrders.forEach(order => {
-        if (order.status === 'pending') pending++;
-        if (order.status === 'verified') verified++;
-        
-        const amount = parseInt(order.total?.replace(/[^\d]/g, '') || 0);
-        total += amount;
-      });
+async function enterDashboard() {
+  show($("dashView"), true); show($("logoutBtn"), true);
+  const { data: ok, error } = await db.rpc("is_admin");
+  if (error || !ok) msg($("dashMsg"), "This login is not on the admin list, so you can view but not save. Add your email to the admins table (see supabase/schema.sql).", "err");
+  await loadProducts();
+}
 
-      document.getElementById('totalOrders').textContent = allOrders.length;
-      document.getElementById('pendingOrders').textContent = pending;
-      document.getElementById('verifiedOrders').textContent = verified;
-      document.getElementById('totalRevenue').textContent = (total / 1000).toFixed(1) + 'K';
+/* ---------- List ---------- */
+async function loadProducts() {
+  const { data, error } = await db.from("products").select("*").order("sort").order("name");
+  if (error) { msg($("dashMsg"), "Could not load products: " + error.message + " — did you run supabase/schema.sql?", "err"); return; }
+  products = data || [];
+  show($("seedBtn"), products.length === 0);
+  if (!products.length) msg($("dashMsg"), "No products yet. Click “Import starting products” to copy your current list, or add a new service.", "info");
+  renderList();
+}
 
-      displayOrders(allOrders);
-      document.getElementById('loading').style.display = 'none';
-      document.getElementById('ordersContainer').style.display = 'block';
+function renderTabs() {
+  const all = [{ id: "all", label: "All" }, ...CATS];
+  $("catTabs").innerHTML = all.map(c => {
+    const n = c.id === "all" ? products.length : products.filter(p => p.cat === c.id).length;
+    return `<button class="tab${c.id === catFilter ? " active" : ""}" data-c="${c.id}">${esc(c.label)} (${n})</button>`;
+  }).join("");
+}
+$("catTabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (!b) return; catFilter = b.dataset.c; renderList(); });
+$("filter").addEventListener("input", renderList);
 
-    } catch (err) {
-      console.error('Error loading orders:', err);
-      document.getElementById('loading').innerHTML = '<p class="text-red-400">Error loading orders</p>';
-    }
+function renderList() {
+  renderTabs();
+  const q = $("filter").value.toLowerCase().trim();
+  const items = products.filter(p => (catFilter === "all" || p.cat === catFilter) &&
+    (!q || (p.name + " " + p.badge).toLowerCase().includes(q)));
+  $("list").innerHTML = items.length ? `<div class="plist">${items.map(p => {
+    const plans = p.plans || [];
+    const price = plans.length ? (plans.length > 1 ? "from " : "") + esc(plans[0].price) + " MMK" : "no plans";
+    return `<button class="pitem${p.active ? "" : " off"}" data-id="${esc(p.id)}">
+      <div class="logo-chip" style="background:${esc(p.color)}">${esc(p.letter)}</div>
+      <div class="meta"><b>${esc(p.name)}${p.active ? "" : '<span class="pill">HIDDEN</span>'}${p.tag ? `<span class="pill" style="background:var(--red);color:#fff">${esc(p.tag)}</span>` : ""}</b>
+      <span>${esc(p.badge)} · ${plans.length} plan${plans.length === 1 ? "" : "s"}</span></div>
+      <div class="price">${price}</div></button>`;
+  }).join("")}</div>` : `<p style="color:var(--muted);padding:24px 0;text-align:center">Nothing here.</p>`;
+}
+$("list").addEventListener("click", e => { const b = e.target.closest(".pitem"); if (b) openEditor(products.find(p => p.id === b.dataset.id)); });
+
+/* ---------- Editor ---------- */
+$("f-cat").innerHTML = CATS.map(c => `<option value="${c.id}">${esc(c.label)}</option>`).join("");
+
+function planRow(d = "", p = "") {
+  const div = document.createElement("div");
+  div.className = "plan-row";
+  div.innerHTML = `<input class="input pd" placeholder="3 Months" value="${esc(d)}"><input class="input pp" placeholder="29,000" inputmode="numeric" value="${esc(p)}"><button type="button" class="x" aria-label="Remove plan">×</button>`;
+  div.querySelector(".x").onclick = () => { div.remove(); updatePreview(); };
+  $("planRows").appendChild(div);
+}
+$("addPlanBtn").onclick = () => { planRow(); $("planRows").lastElementChild.querySelector(".pd").focus(); };
+
+function openEditor(p) {
+  editing = p || null;
+  $("drawerTitle").textContent = p ? "Edit service" : "Add new service";
+  show($("deleteBtn"), !!p);
+  msg($("editMsg"), "");
+  const v = p || { name: "", badge: "", cat: catFilter !== "all" ? catFilter : "movie", tag: "", letter: "", color: "#C94545", description: "", note: "", plans: [{ duration: "1 Month", price: "" }], sort: (products.reduce((m, x) => Math.max(m, x.sort || 0), 0) + 10), active: true };
+  $("f-name").value = v.name; $("f-badge").value = v.badge; $("f-cat").value = v.cat; $("f-tag").value = v.tag;
+  $("f-letter").value = v.letter; $("f-color").value = /^#[0-9a-f]{6}$/i.test(v.color) ? v.color : "#C94545"; $("f-colorText").value = v.color;
+  $("f-desc").value = v.description; $("f-note").value = v.note; $("f-sort").value = v.sort; $("f-active").checked = v.active;
+  $("planRows").innerHTML = ""; (v.plans || []).forEach(pl => planRow(pl.duration, pl.price));
+  updatePreview();
+  $("overlay").classList.add("open"); $("drawer").classList.add("open"); $("drawer").scrollTop = 0;
+  setTimeout(() => $("f-name").focus(), 250);
+}
+function closeEditor() { $("overlay").classList.remove("open"); $("drawer").classList.remove("open"); editing = null; }
+$("closeBtn").onclick = $("cancelBtn").onclick = $("overlay").onclick = closeEditor;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeEditor(); });
+$("addBtn").onclick = () => openEditor(null);
+
+$("f-color").addEventListener("input", () => { $("f-colorText").value = $("f-color").value; updatePreview(); });
+$("f-colorText").addEventListener("input", () => { if (/^#[0-9a-f]{6}$/i.test($("f-colorText").value)) $("f-color").value = $("f-colorText").value; updatePreview(); });
+$("editForm").addEventListener("input", updatePreview);
+
+function readForm() {
+  const plans = [...$("planRows").querySelectorAll(".plan-row")]
+    .map(r => ({ duration: r.querySelector(".pd").value.trim(), price: r.querySelector(".pp").value.trim() }))
+    .filter(pl => pl.duration || pl.price);
+  const name = $("f-name").value.trim();
+  return {
+    name, badge: $("f-badge").value.trim(), cat: $("f-cat").value, tag: $("f-tag").value.trim().toUpperCase(),
+    letter: $("f-letter").value.trim() || name.charAt(0).toUpperCase(), color: $("f-colorText").value.trim() || "#C94545",
+    description: $("f-desc").value.trim(), note: $("f-note").value.trim(), plans,
+    sort: parseInt($("f-sort").value, 10) || 100, active: $("f-active").checked
+  };
+}
+function updatePreview() {
+  const p = readForm();
+  const plans = p.plans.map((pl, i) => `<label class="plan"><input type="radio" name="pv" ${i === 0 ? "checked" : ""}><span class="dur"><span class="dot"></span>${esc(pl.duration)}</span><span class="price">${esc(pl.price)} MMK</span></label>`).join("");
+  $("preview").innerHTML = `<article class="card"><div class="card-head"><div class="logo-chip" style="background:${esc(p.color)}">${esc(p.letter)}</div>
+    <div><div class="card-name">${esc(p.name || "Service name")}</div><div class="card-badge">${esc(p.badge)}</div></div>${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}</div>
+    ${p.description ? `<p class="card-desc mm">${esc(p.description)}</p>` : ""}<div class="plans">${plans}</div>
+    ${p.note ? `<p class="note mm">${esc(p.note)}</p>` : ""}<span class="btn btn-messenger">Buy on Messenger</span></article>`;
+}
+
+function slugify(s) {
+  return s.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-").slice(0, 40) || "service";
+}
+function uniqueId(base) {
+  let id = base, n = 2;
+  while (products.some(p => p.id === id)) id = `${base}-${n++}`;
+  return id;
+}
+
+$("editForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = readForm();
+  if (!v.name) { msg($("editMsg"), "Please enter a service name.", "err"); return; }
+  if (!v.plans.length) { msg($("editMsg"), "Add at least one plan with a price.", "err"); return; }
+  if (v.plans.some(pl => !pl.duration || !pl.price)) { msg($("editMsg"), "Each plan needs both a duration and a price.", "err"); return; }
+  if (!/^#[0-9a-f]{6}$/i.test(v.color)) { msg($("editMsg"), "Colour must look like #C94545.", "err"); return; }
+  $("saveBtn").disabled = true;
+  v.updated_at = new Date().toISOString();
+  let res;
+  if (editing) res = await db.from("products").update(v).eq("id", editing.id).select();
+  else res = await db.from("products").insert({ id: uniqueId(slugify(v.name + " " + v.badge)), ...v }).select();
+  $("saveBtn").disabled = false;
+  if (res.error || !res.data || !res.data.length) {
+    msg($("editMsg"), "Not saved: " + (res.error ? res.error.message : "permission denied — is your email in the admins table?"), "err");
+    return;
   }
+  closeEditor(); toast("Saved ✓ — the shop shows it now"); await loadProducts();
+});
 
-  function displayOrders(orders) {
-    const list = document.getElementById('ordersList');
-    
-    if (orders.length === 0) {
-      document.getElementById('ordersContainer').style.display = 'none';
-      document.getElementById('emptyState').style.display = 'block';
-      return;
-    }
+$("deleteBtn").onclick = async () => {
+  if (!editing) return;
+  if (!confirm(`Delete “${editing.name} – ${editing.badge}” permanently?\nTip: untick “Show on website” to hide it instead.`)) return;
+  const { data, error } = await db.from("products").delete().eq("id", editing.id).select();
+  if (error || !data || !data.length) { msg($("editMsg"), "Not deleted: " + (error ? error.message : "permission denied"), "err"); return; }
+  closeEditor(); toast("Deleted"); await loadProducts();
+};
 
-    document.getElementById('emptyState').style.display = 'none';
-    document.getElementById('ordersContainer').style.display = 'block';
+$("seedBtn").onclick = async () => {
+  const rows = (window.DEFAULT_PRODUCTS || []).map(p => ({ ...p }));
+  if (!rows.length) return;
+  $("seedBtn").disabled = true;
+  const { error } = await db.from("products").upsert(rows, { onConflict: "id", ignoreDuplicates: true });
+  $("seedBtn").disabled = false;
+  if (error) { msg($("dashMsg"), "Import failed: " + error.message, "err"); return; }
+  msg($("dashMsg"), ""); toast(`Imported ${rows.length} products`); await loadProducts();
+};
 
-    list.innerHTML = orders.map(order => `
-      <div class="table-row cursor-pointer" onclick="showOrderDetails('${order.id}')">
-        <div>
-          <p class="font-bold text-white">${order.customerName}</p>
-          <p class="text-xs text-gray-500">${new Date(order.timestamp).toLocaleDateString()}</p>
-        </div>
-        <div>
-          <p class="text-sm text-white break-all">${order.customerEmail}</p>
-          <p class="text-xs text-gray-500">${order.customerPhone}</p>
-        </div>
-        <div>
-          <p class="text-sm text-[#0070FF] font-bold">${order.total}</p>
-          <p class="text-xs text-gray-500">${order.orderItems?.length || 0} item(s)</p>
-        </div>
-        <div>
-          ${order.spotifyEmail ? `<p class="text-xs text-green-400">📱 Spotify</p>` : ''}
-          ${order.appleMusicEmail ? `<p class="text-xs text-pink-400">🎵 Apple Music</p>` : ''}
-          ${!order.spotifyEmail && !order.appleMusicEmail ? `<p class="text-xs text-gray-500">—</p>` : ''}
-        </div>
-        <div>
-          <span class="badge badge-${order.status || 'pending'}">${order.status || 'pending'}</span>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function filterOrders() {
-    const search = document.getElementById('searchInput').value.toLowerCase();
-    const status = document.getElementById('statusFilter').value;
-
-    const filtered = allOrders.filter(order => {
-      const matchSearch = !search || 
-        order.customerName.toLowerCase().includes(search) ||
-        order.customerEmail.toLowerCase().includes(search);
-      const matchStatus = !status || order.status === status;
-      return matchSearch && matchStatus;
-    });
-
-    displayOrders(filtered);
-  }
-
-  function showOrderDetails(orderId) {
-    const order = allOrders.find(o => o.id === orderId);
-    if (!order) return;
-
-    const modal = document.getElementById('orderModal');
-    const content = document.getElementById('modalContent');
-
-    const timestamp = order.timestamp ? new Date(order.timestamp).toLocaleString('en-GB', { timeZone: 'Asia/Yangon' }) : order.timeMMT;
-
-    content.innerHTML = `
-      <section>
-        <h3 class="font-bold text-lg mb-3">👤 Customer Information</h3>
-        <div class="space-y-2 bg-white/5 rounded-lg p-4">
-          <div><span class="text-gray-400">Name:</span> <span class="font-bold">${order.customerName}</span></div>
-          <div><span class="text-gray-400">Email:</span> <span class="font-bold text-[#0070FF]">${order.customerEmail}</span></div>
-          <div><span class="text-gray-400">Phone:</span> <span class="font-bold">${order.customerPhone}</span></div>
-          <div><span class="text-gray-400">Time:</span> <span class="text-sm text-gray-500">${timestamp}</span></div>
-        </div>
-      </section>
-
-      <section>
-        <h3 class="font-bold text-lg mb-3">🛍️ Order Details</h3>
-        <div class="space-y-2 bg-white/5 rounded-lg p-4">
-          <div><span class="text-gray-400">Total:</span> <span class="text-xl font-bold text-[#0070FF]">${order.total}</span></div>
-          <div class="pt-3 border-t border-white/10">
-            ${order.orderItems?.map(item => `
-              <div class="flex justify-between text-sm py-1">
-                <span>${item.name}</span>
-                <span class="text-gray-400">${item.price}</span>
-              </div>
-            `).join('') || '<p class="text-gray-500">No items</p>'}
-          </div>
-        </div>
-      </section>
-
-      ${order.spotifyEmail ? `
-      <section>
-        <h3 class="font-bold text-lg mb-3">📱 Spotify Credentials</h3>
-        <div class="space-y-2 bg-green-500/10 border border-green-500/20 rounded-lg p-4">
-          <div><span class="text-gray-400">Email:</span> <span class="font-bold font-mono">${order.spotifyEmail}</span></div>
-          <div><span class="text-gray-400">Password:</span> <span class="font-bold font-mono">${order.spotifyPassword || '—'}</span></div>
-          <div><span class="text-gray-400">Plan:</span> <span class="font-bold">${order.spotifyPlan}</span></div>
-        </div>
-      </section>
-      ` : ''}
-
-      ${order.appleMusicEmail ? `
-      <section>
-        <h3 class="font-bold text-lg mb-3">🎵 Apple Music</h3>
-        <div class="space-y-2 bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
-          <div><span class="text-gray-400">Email:</span> <span class="font-bold font-mono">${order.appleMusicEmail}</span></div>
-          <div><span class="text-gray-400">Plan:</span> <span class="font-bold">${order.appleMusicPlan}</span></div>
-        </div>
-      </section>
-      ` : ''}
-
-      <section>
-        <h3 class="font-bold text-lg mb-3">💳 Payment Verification</h3>
-        <div class="bg-white/5 rounded-lg p-4">
-          <p class="text-sm text-gray-400 mb-3">Payment Slip: ${order.slipFileName}</p>
-          <p class="text-sm text-gray-400 mb-4">Check your Telegram for the slip photo</p>
-          <div class="flex gap-3">
-            <button onclick="updateOrderStatus('${orderId}', 'verified')" class="flex-1 bg-green-600 hover:bg-green-500 text-white py-2 rounded-lg text-sm font-bold transition-colors">
-              ✓ Verify Payment
-            </button>
-            <button onclick="updateOrderStatus('${orderId}', 'rejected')" class="flex-1 bg-red-600 hover:bg-red-500 text-white py-2 rounded-lg text-sm font-bold transition-colors">
-              ✗ Reject
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="border-t border-white/10 pt-4">
-        <p class="text-xs text-gray-500">Order ID: ${orderId}</p>
-      </section>
-    `;
-
-    modal.classList.remove('hidden');
-  }
-
-  async function updateOrderStatus(orderId, status) {
-    try {
-      const { error } = await supabaseClient.from('orders').update({ status }).eq('id', orderId);
-      if (error) throw error;
-      
-      const order = allOrders.find(o => o.id === orderId);
-      if (order) order.status = status;
-      displayOrders(allOrders);
-      closeModal();
-      alert(`Order marked as ${status}`);
-    } catch (err) {
-      console.error('Error updating order:', err);
-      alert('Error updating order');
-    }
-  }
-
-  function closeModal() {
-    document.getElementById('orderModal').classList.add('hidden');
-  }
-
-  // Load on page load
-  loadOrders();
-
-  // Real-time updates
-  supabaseClient
-    .channel('orders_channel')
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, () => {
-      loadOrders();
-    })
-    .subscribe();
+init();
 </script>
-
-
-<!-- Floating Support Button -->
-<a href="http://m.me/102239298946265" target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#0070FF] text-white rounded-full shadow-[0_0_20px_rgba(0,112,255,0.4)] hover:scale-110 active:scale-95 transition-all group" title="Contact Support">
-  <span class="material-symbols-outlined text-3xl">chat</span>
-  <span class="absolute right-full mr-3 px-3 py-1 bg-surface-container-high text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-white/10">
-    Contact Support
-  </span>
-</a>
-
 </body>
 </html>
