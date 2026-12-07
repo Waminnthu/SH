@@ -92,3 +92,21 @@ on conflict (id) do nothing;
 --    (Also create that user in Supabase → Authentication → Users → Add user.)
 insert into public.admins (email) values ('your-email@example.com')
 on conflict (email) do nothing;
+
+-- ------------------------------------------------------------------
+-- 6) NO-LOGIN MODE (owner's choice, applied on the live project):
+--    anyone with the admin link can edit. To go back to admin-only,
+--    re-run sections 2-3 above and remove these "Open" policies.
+drop policy if exists "Anyone can view active products" on public.products;
+drop policy if exists "Admins can add products" on public.products;
+drop policy if exists "Admins can edit products" on public.products;
+drop policy if exists "Admins can delete products" on public.products;
+drop policy if exists "Open read" on public.products;
+drop policy if exists "Open insert" on public.products;
+drop policy if exists "Open update" on public.products;
+drop policy if exists "Open delete" on public.products;
+create policy "Open read"   on public.products for select using (true);
+create policy "Open insert" on public.products for insert with check (true);
+create policy "Open update" on public.products for update using (true) with check (true);
+create policy "Open delete" on public.products for delete using (true);
+grant select, insert, update, delete on public.products to anon, authenticated;

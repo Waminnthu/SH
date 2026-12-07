@@ -90,7 +90,6 @@
     <a class="brand" href="index.html"><img src="logo.jpg" alt="SHOP HERE logo"><span>SHOP HERE</span></a>
     <nav class="nav">
       <a href="index.html" target="_blank" rel="noopener">View shop</a>
-      <a href="#" id="logoutBtn" class="msg-btn hidden">Log out</a>
     </nav>
   </div>
 </header>
@@ -102,16 +101,6 @@
     <h1>Connect Supabase</h1>
     <p style="color:var(--muted);margin-bottom:12px">The dashboard needs your Supabase project. Open <b>config.js</b> and fill in <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code> (Supabase → Project Settings → API), then run <b>supabase/schema.sql</b> in the Supabase SQL Editor.</p>
   </div>
-
-  <!-- Login -->
-  <form id="loginView" class="panel login hidden" autocomplete="on">
-    <h1>Admin login</h1>
-    <p style="color:var(--muted);margin-bottom:16px">Sign in to edit plans, prices and services.</p>
-    <div id="loginMsg" class="msg"></div>
-    <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" autocomplete="username" required></div>
-    <div class="field"><label for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required></div>
-    <button class="btn btn-red" style="width:100%" type="submit" id="loginBtn">Log in</button>
-  </form>
 
   <!-- Dashboard -->
   <section id="dashView" class="hidden">
@@ -193,30 +182,11 @@ let toastT; function toast(t) { const el = $("toast"); el.textContent = t; el.cl
 
 let db = null, products = [], editing = null, catFilter = "all";
 
-/* ---------- Auth ---------- */
+/* ---------- Start (no login: owner's choice) ---------- */
 async function init() {
   if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY || !window.supabase) { show($("setupView"), true); return; }
-  db = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
-  const { data: { session } } = await db.auth.getSession();
-  session ? enterDashboard() : show($("loginView"), true);
-  db.auth.onAuthStateChange((_e, s) => { if (!s) location.reload(); });
-}
-
-$("loginView").addEventListener("submit", async e => {
-  e.preventDefault();
-  $("loginBtn").disabled = true; msg($("loginMsg"), "");
-  const { error } = await db.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
-  $("loginBtn").disabled = false;
-  if (error) { msg($("loginMsg"), "Login failed: " + error.message, "err"); return; }
-  $("password").value = "";
-  show($("loginView"), false); enterDashboard();
-});
-$("logoutBtn").addEventListener("click", async e => { e.preventDefault(); await db.auth.signOut(); location.reload(); });
-
-async function enterDashboard() {
-  show($("dashView"), true); show($("logoutBtn"), true);
-  const { data: ok, error } = await db.rpc("is_admin");
-  if (error || !ok) msg($("dashMsg"), "This login is not on the admin list, so you can view but not save. Add your email to the admins table (see supabase/schema.sql).", "err");
+  db = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+  show($("dashView"), true);
   await loadProducts();
 }
 
@@ -336,7 +306,7 @@ $("editForm").addEventListener("submit", async e => {
   else res = await db.from("products").insert({ id: uniqueId(slugify(v.name + " " + v.badge)), ...v }).select();
   $("saveBtn").disabled = false;
   if (res.error || !res.data || !res.data.length) {
-    msg($("editMsg"), "Not saved: " + (res.error ? res.error.message : "permission denied — is your email in the admins table?"), "err");
+    msg($("editMsg"), "Not saved: " + (res.error ? res.error.message : "please try again"), "err");
     return;
   }
   closeEditor(); toast("Saved ✓ — the shop shows it now"); await loadProducts();
@@ -346,7 +316,7 @@ $("deleteBtn").onclick = async () => {
   if (!editing) return;
   if (!confirm(`Delete “${editing.name} – ${editing.badge}” permanently?\nTip: untick “Show on website” to hide it instead.`)) return;
   const { data, error } = await db.from("products").delete().eq("id", editing.id).select();
-  if (error || !data || !data.length) { msg($("editMsg"), "Not deleted: " + (error ? error.message : "permission denied"), "err"); return; }
+  if (error || !data || !data.length) { msg($("editMsg"), "Not deleted: " + (error ? error.message : "please try again"), "err"); return; }
   closeEditor(); toast("Deleted"); await loadProducts();
 };
 
