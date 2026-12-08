@@ -68,7 +68,9 @@
   .drawer-head { position: sticky; top: 0; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; z-index: 2; }
   .drawer-head h2 { font-family: 'Fredoka', sans-serif; font-size: 22px; }
   .drawer-body { padding: 18px; }
-  .drawer-foot { position: sticky; bottom: 0; background: #fff; border-top: 2px solid var(--line); padding: 12px 18px; display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+  .drawer-foot { position: sticky; bottom: 0; background: #fff; border-top: 2px solid var(--line); padding: 12px 96px 12px 18px; display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap; }
+  .head-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-save-top { background: #fff; color: var(--red); font-weight: 700; }
   .close-x { color: #fff; font-size: 28px; line-height: 1; padding: 4px 8px; }
 
   .plan-rows { display: grid; gap: 8px; margin-bottom: 10px; }
@@ -122,7 +124,7 @@
 
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-modal="true" role="dialog">
-  <div class="drawer-head"><h2 id="drawerTitle">Edit service</h2><button class="close-x" id="closeBtn" aria-label="Close">×</button></div>
+  <div class="drawer-head"><h2 id="drawerTitle">Edit service</h2><div class="head-actions"><button class="btn btn-sm btn-save-top" type="submit" form="editForm" id="saveTopBtn">Save</button><button class="close-x" id="closeBtn" aria-label="Close">×</button></div></div>
   <form class="drawer-body" id="editForm">
     <div id="editMsg" class="msg"></div>
     <div class="row2">
@@ -155,11 +157,9 @@
     <div class="field"><label>Preview</label><div class="preview-card" id="preview"></div></div>
   </form>
   <div class="drawer-foot">
+    <button class="btn btn-red btn-sm" type="submit" form="editForm" id="saveBtn">Save</button>
+    <button class="btn btn-outline btn-sm" type="button" id="cancelBtn">Cancel</button>
     <button class="btn btn-danger btn-sm" id="deleteBtn" type="button">Delete</button>
-    <div style="display:flex;gap:8px;margin-left:auto">
-      <button class="btn btn-outline btn-sm" type="button" id="cancelBtn">Cancel</button>
-      <button class="btn btn-red btn-sm" type="submit" form="editForm" id="saveBtn">Save</button>
-    </div>
   </div>
 </aside>
 
@@ -299,12 +299,12 @@ $("editForm").addEventListener("submit", async e => {
   if (!v.plans.length) { msg($("editMsg"), "Add at least one plan with a price.", "err"); return; }
   if (v.plans.some(pl => !pl.duration || !pl.price)) { msg($("editMsg"), "Each plan needs both a duration and a price.", "err"); return; }
   if (!/^#[0-9a-f]{6}$/i.test(v.color)) { msg($("editMsg"), "Colour must look like #C94545.", "err"); return; }
-  $("saveBtn").disabled = true;
+  $("saveBtn").disabled = true; $("saveTopBtn").disabled = true;
   v.updated_at = new Date().toISOString();
   let res;
   if (editing) res = await db.from("products").update(v).eq("id", editing.id).select();
   else res = await db.from("products").insert({ id: uniqueId(slugify(v.name + " " + v.badge)), ...v }).select();
-  $("saveBtn").disabled = false;
+  $("saveBtn").disabled = false; $("saveTopBtn").disabled = false;
   if (res.error || !res.data || !res.data.length) {
     msg($("editMsg"), "Not saved: " + (res.error ? res.error.message : "please try again"), "err");
     return;
